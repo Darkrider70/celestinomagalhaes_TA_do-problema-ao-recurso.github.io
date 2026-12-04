@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do Problema ao Recurso</title>
+<meta name="description" content="Atividade de Design Thinking em quatro momentos: estudantes da Pós-Graduação em Educação Especial identificam um problema sem IA e só depois recorrem à IA, de forma crítica, para criar um recurso educativo inclusivo.">
+<meta name="theme-color" content="#F3F4FA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236D4BFF'/%3E%3Cstop offset='.5' stop-color='%23FF7438'/%3E%3Cstop offset='1' stop-color='%2310B384'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='url(%23g)'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a facilitator's companion for a live class: warm, clear, practical; same family as the CAARE app.
+   IDEA: the session as a line in time where AI enters at one moment, after the group has thought for itself.
+   PICTURE: the session map (hanging times, "A IA entra aqui"), the projected timer and the Prompt Diary.
+   COLOUR and TYPE: CAARE spectrum, one hue per Design Thinking phase; amber = sem IA, teal = com IA; Unbounded + Atkinson Hyperlegible.
+   LAYOUT: sticky top bar under a spectrum stripe; content up to 1180px; moments = 290px index + reading column; phones get a bottom tab bar. */
+:root{
+  --bg:#F3F4FA;--surface:#FFFFFF;--ink:#161B33;--muted:#565D77;--line:#DEE1EE;
+  --accent:#5233E8;--tint:rgba(82,51,232,.07);--good:#0D7A55;--bad:#B4372E;
+  --cta-a:#5233E8;--cta-b:#B12F74;
+  --p1:#6D4BFF;--p2:#E0458A;--p3:#FF7438;--p4:#E3A008;--p5:#10B384;--p6:#1A97EC;--p7:#4859F2;
+  --noai:#B45309;--ai:#0B7A63;
+  --spectrum:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p5),var(--p6),var(--p7));
+  --spectrum-v:linear-gradient(180deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p5),var(--p6),var(--p7));
+  --mesh-a:34%;--mesh-b:26%;
+  --shadow:0 1px 2px rgba(22,27,51,.05),0 14px 34px -18px rgba(22,27,51,.28);
+  --font-display:"Unbounded","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,sans-serif;
+  --t-xs:.8125rem;--t-sm:.9375rem;--t-base:1.0625rem;--t-md:1.25rem;--t-lg:1.625rem;
+  --r-lg:22px;--r:14px;--r-sm:10px;--bar-h:64px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1020;--surface:#161A31;--ink:#ECEEFA;--muted:#A3A9C6;--line:#272C49;
+    --accent:#A797FF;--tint:rgba(167,151,255,.10);--good:#4FD1A0;--bad:#FF8A80;--cta-a:#6247FF;--cta-b:#C2367F;
+    --p1:#8C73FF;--p2:#F062A0;--p3:#FF8A55;--p4:#F5B829;--p5:#2CCB9A;--p6:#3AAEF5;--p7:#6E7DFF;
+    --noai:#F5A524;--ai:#3DD6AE;--mesh-a:24%;--mesh-b:18%;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -20px rgba(0,0,0,.7);color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1020;--surface:#161A31;--ink:#ECEEFA;--muted:#A3A9C6;--line:#272C49;
+  --accent:#A797FF;--tint:rgba(167,151,255,.10);--good:#4FD1A0;--bad:#FF8A80;--cta-a:#6247FF;--cta-b:#C2367F;
+  --p1:#8C73FF;--p2:#F062A0;--p3:#FF8A55;--p4:#F5B829;--p5:#2CCB9A;--p6:#3AAEF5;--p7:#6E7DFF;
+  --noai:#F5A524;--ai:#3DD6AE;--mesh-a:24%;--mesh-b:18%;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 40px -20px rgba(0,0,0,.7);color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar-h) + 16px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:var(--t-base);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;line-height:1.18;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1:focus,h2:focus{outline:none}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.goto{display:inline-flex;align-items:center;gap:8px;justify-self:start;font-weight:700;font-size:var(--t-sm);text-decoration:none;color:var(--accent);padding:6px 0;border-bottom:2px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.goto:hover{border-bottom-color:var(--accent)}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Top bar and tab bar */
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--spectrum)}
+.topbar-inner{height:var(--bar-h);display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--font-display);font-weight:500;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap}
+.lens{flex:none;width:28px;height:28px;border-radius:50%;background:conic-gradient(from 210deg,var(--p1),var(--p2),var(--p3),var(--p4),var(--p5),var(--p6),var(--p7),var(--p1));position:relative;box-shadow:0 4px 14px -6px color-mix(in srgb,var(--p1) 70%,transparent)}
+.lens::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--surface)}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{display:inline-flex;align-items:center;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:var(--t-sm);font-weight:700;transition:color .15s,background-color .15s}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.tabbar{display:none}
+@media (max-width:960px){
+  .nav{display:none}
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+  .tabbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:.6875rem;font-weight:700;position:relative;min-height:48px}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar a[aria-current="page"]{color:var(--ink);background:var(--tint)}
+  .tabbar a[aria-current="page"]::before{content:"";position:absolute;top:-7px;left:26%;right:26%;height:3px;border-radius:3px;background:var(--spectrum)}
+}
+
+/* Buttons and small parts */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:11px 20px;border-radius:999px;font-weight:700;font-size:var(--t-sm);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .15s}
+.btn-primary{background:linear-gradient(100deg,var(--cta-a),var(--cta-b));color:#fff;box-shadow:0 10px 24px -12px color-mix(in srgb,var(--cta-a) 80%,transparent)}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-sm{min-height:36px;padding:7px 14px;font-size:var(--t-xs)}
+.btn-danger{background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 40%,var(--line))}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--accent)) 13%,var(--surface));color:var(--ink);font-size:var(--t-xs);font-weight:700;white-space:nowrap}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c,var(--accent))}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-xs);font-weight:700;color:var(--muted);white-space:nowrap}
+.ia{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font-size:var(--t-xs);font-weight:700;white-space:nowrap;color:var(--ai);background:color-mix(in srgb,var(--ai) 12%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ai) 70%,transparent)}
+.ia.no{color:var(--noai);background:color-mix(in srgb,var(--noai) 12%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--noai) 70%,transparent)}
+.ia .ico{width:15px;height:15px}
+.copy{display:inline-flex;align-items:center;gap:6px;margin-left:auto;min-height:34px;padding:5px 12px;border-radius:999px;border:0;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-xs);font-weight:700;color:var(--ink);cursor:pointer}
+.copy:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.copy.done{background:color-mix(in srgb,var(--good) 16%,var(--surface));box-shadow:inset 0 0 0 1px var(--good)}
+.copy .ico{width:15px;height:15px}
+
+/* Section scaffolding */
+.block{padding-top:72px}
+.block-head{display:grid;gap:10px;max-width:68ch;margin-bottom:26px}
+.block-head h2{font-size:var(--t-lg)}
+.lead{color:var(--muted)}
+.page-head{padding-top:44px;display:grid;gap:14px;max-width:74ch}
+.page-head h1{font-size:clamp(1.75rem,3.4vw,2.5rem)}
+.page-head p{color:var(--muted);font-size:1.125rem}
+
+/* Hero */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:52px 0 60px}
+.hero::before{content:"";position:absolute;inset:-10% -5% -10%;z-index:-1;pointer-events:none;background:
+  radial-gradient(38% 55% at 6% 12%,color-mix(in srgb,var(--p1) var(--mesh-a),transparent),transparent 72%),
+  radial-gradient(30% 45% at 48% 0%,color-mix(in srgb,var(--p2) var(--mesh-b),transparent),transparent 72%),
+  radial-gradient(34% 50% at 96% 22%,color-mix(in srgb,var(--p3) var(--mesh-b),transparent),transparent 72%),
+  radial-gradient(40% 55% at 82% 96%,color-mix(in srgb,var(--p5) var(--mesh-b),transparent),transparent 72%),
+  radial-gradient(40% 50% at 22% 100%,color-mix(in srgb,var(--p6) var(--mesh-a),transparent),transparent 72%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:52px;align-items:center}
+.hero-copy{display:grid;gap:22px;justify-items:start}
+.hero h1{font-size:clamp(2rem,4.2vw,3.25rem);line-height:1.06;letter-spacing:-.03em}
+.hero .lede{font-size:1.1875rem;color:var(--muted);max-width:56ch}
+.question{margin:0;position:relative;padding:4px 0 4px 22px;max-width:56ch}
+.question::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--spectrum-v)}
+.question figcaption{font-size:var(--t-xs);font-weight:700;color:var(--muted);margin-bottom:4px}
+.question blockquote{margin:0;font-family:var(--font-display);font-size:clamp(1.15rem,2vw,1.4rem);line-height:1.35}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Session map (hero picture) */
+.plan{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden}
+.plan-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.plan-head strong{font-size:var(--t-sm)}
+.plan-head .pill{margin-left:auto}
+.plan ol{list-style:none;margin:0;padding:8px 10px 12px}
+.plan li a{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;text-decoration:none;color:var(--ink);transition:background-color .15s}
+.plan li a:hover{background:var(--tint)}
+.plan time{font-family:var(--font-display);font-size:var(--t-sm);font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted)}
+.plan .what{display:grid;gap:0;border-left:4px solid var(--c);padding-left:12px;line-height:1.3}
+.plan .what b{font-size:var(--t-sm)}
+.plan .what small{font-size:var(--t-xs);color:var(--muted)}
+.plan .ia{padding:3px 9px}
+.plan li.pause a{opacity:.7}
+.ai-line{display:flex;align-items:center;gap:10px;margin:6px 10px;font-size:var(--t-xs);font-weight:700;color:var(--ai)}
+.ai-line::before,.ai-line::after{content:"";flex:1;height:0;border-top:2px dashed color-mix(in srgb,var(--ai) 70%,transparent)}
+
+/* Facts */
+.facts{display:grid;grid-auto-flow:row dense;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;margin:0}
+.fact{background:var(--surface);padding:18px 20px;display:grid;gap:4px;align-content:start}
+.fact dt{font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.fact dd{margin:0;font-size:var(--t-base);line-height:1.4}
+.fact.wide{grid-column:span 2}
+
+/* Moment cards */
+.mcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
+.mcard{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:22px 20px 20px;display:grid;gap:12px;align-content:start;position:relative;overflow:hidden;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+.mcard::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--c)}
+.mcard:hover{box-shadow:inset 0 0 0 1.5px var(--c);transform:translateY(-2px)}
+.mcard .num{font-family:var(--font-display);font-size:2.25rem;font-weight:600;line-height:1;color:var(--c)}
+.mcard h3{font-size:1.125rem}
+.mcard .row{display:flex;flex-wrap:wrap;gap:6px}
+.mcard p{font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+.mcard .go{font-size:var(--t-xs);font-weight:700;color:var(--accent);display:inline-flex;align-items:center;gap:6px}
+
+/* Three columns (com / sobre / para) */
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.principle{padding:26px 26px 28px 0;display:grid;gap:10px;align-content:start}
+.principle + .principle{padding-left:26px;border-left:1px solid var(--line)}
+.principle h3{font-size:1.125rem}
+.principle p{color:var(--muted);font-size:var(--t-sm)}
+.principle .mark{width:42px;height:4px;border-radius:4px;background:var(--c)}
+.principle .where{font-size:var(--t-xs);font-weight:700;color:var(--ink)}
+
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps3 li{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px;display:grid;gap:8px;align-content:start}
+.steps3 .ico{width:28px;height:28px;color:var(--noai)}
+.steps3 strong{font-size:var(--t-base);line-height:1.35}
+.steps3 p{font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+
+/* Design Thinking path */
+.grow-cols{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,.8fr);gap:16px;padding-left:40px;margin-bottom:10px;font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.grow{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:12px}
+.grow::before{content:"";position:absolute;left:12px;top:22px;bottom:22px;width:3px;border-radius:3px;background:var(--spectrum-v)}
+.grow-row{display:grid;grid-template-columns:190px minmax(0,1.2fr) minmax(0,.8fr);gap:16px;padding-left:40px;position:relative}
+.grow-phase{display:grid;align-content:center;gap:2px;padding:6px 0}
+.grow-phase .node{position:absolute;left:4px;top:50%;margin-top:-10px;width:19px;height:19px;border-radius:50%;background:var(--surface);border:5px solid var(--c)}
+.grow-phase strong{font-size:var(--t-base)}
+.grow-phase span{font-size:var(--t-xs);color:var(--muted)}
+.grow-q,.grow-p{border-radius:var(--r);padding:12px 16px;display:grid;gap:6px;align-content:center}
+.grow-q{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-sm)}
+.grow-q .ia{justify-self:start}
+.grow-p{box-shadow:inset 3px 0 0 var(--c);border-radius:0 var(--r) var(--r) 0;background:color-mix(in srgb,var(--surface) 55%,transparent);font-size:var(--t-sm)}
+
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:52px;align-items:start}
+.prose{display:grid;gap:16px;max-width:68ch}
+.objs{list-style:none;margin:0;padding:0;background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.objs li{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:15px 20px;border-top:1px solid var(--line);font-size:var(--t-sm);line-height:1.5}
+.objs li:first-child{border-top:0}
+.objs .ico{color:var(--good);margin-top:2px}
+.closing{display:grid;gap:20px;max-width:820px;padding-bottom:16px}
+.closing blockquote{margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.35;letter-spacing:-.015em;padding-left:24px;position:relative;text-wrap:balance}
+.closing blockquote::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:var(--spectrum-v)}
+.closing p{color:var(--muted);max-width:68ch}
+
+/* Moments layout */
+.sess-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:52px;padding-top:36px}
+.sess-layout > *{min-width:0}
+.sess-index{position:sticky;top:calc(var(--bar-h) + 24px);align-self:start}
+.sess-index h2{font-size:var(--t-xs);font-family:var(--font-body);font-weight:700;color:var(--muted);letter-spacing:0;padding:0 12px 10px}
+.sess-index ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sess-index a{display:grid;grid-template-columns:10px 1fr;gap:2px 12px;padding:10px 12px;border-radius:var(--r-sm);text-decoration:none;color:var(--ink);line-height:1.35}
+.sess-index a:hover{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.sess-index .dot{width:10px;height:10px;border-radius:50%;background:var(--c);margin-top:6px;grid-row:span 2}
+.sess-index small{color:var(--muted);font-size:var(--t-xs);font-weight:700}
+.sess-index .ttl{font-size:var(--t-sm)}
+.sess-index a[aria-current="page"]{background:var(--surface);box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px var(--line)}
+.sess{max-width:760px;min-width:0}
+.sess-head{display:grid;gap:16px}
+.sess-meta{display:flex;flex-wrap:wrap;gap:8px}
+.sess-head h1{font-size:clamp(1.6rem,3vw,2.25rem)}
+.panel{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);padding:20px 24px;position:relative;overflow:hidden}
+.panel h2{font-size:var(--t-sm);margin-bottom:8px}
+.objective{margin-top:24px}
+.objective::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.sess-body{margin-top:8px;display:grid;gap:18px}
+.sess-body h3{font-size:1.25rem;margin-top:28px;display:flex;align-items:center;gap:12px}
+.sess-body h3::before{content:"";width:18px;height:4px;border-radius:4px;background:var(--c);flex:none}
+.sess-body > p{max-width:68ch}
+.blist{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:68ch}
+.blist li{display:grid;grid-template-columns:auto 1fr;gap:12px}
+.blist li::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--c,var(--accent));margin-top:10px}
+.tsteps{margin:0;padding:0;list-style:none;display:grid;background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.tsteps li{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 18px;border-top:1px solid var(--line);font-size:var(--t-sm);line-height:1.55}
+.tsteps li:first-child{border-top:0}
+.tsteps .tm{font-family:var(--font-display);font-size:var(--t-xs);font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,var(--surface));justify-self:start;align-self:start}
+.tsteps strong{display:block;font-size:var(--t-base);margin-bottom:2px}
+.callout{position:relative;padding:16px 20px 16px 22px;border-radius:var(--r);display:grid;gap:8px;font-size:var(--t-sm);line-height:1.55;overflow:hidden;background:color-mix(in srgb,var(--k) 8%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 32%,var(--line))}
+.callout::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--k)}
+.callout .ch{display:flex;align-items:center;gap:10px;font-weight:700;font-size:var(--t-base);color:var(--ink)}
+.callout .ch .ico{color:var(--k)}
+.callout ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.k-noai{--k:var(--noai)}.k-ai{--k:var(--ai)}.k-bad{--k:var(--bad)}.k-info{--k:var(--p6)}.k-good{--k:var(--good)}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp{border-radius:var(--r);padding:14px 18px 16px;display:grid;gap:8px;align-content:start}
+.cmp-label{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:700}
+.cmp p{font-size:var(--t-base);line-height:1.5}
+.cmp-bad{background:color-mix(in srgb,var(--bad) 6%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 28%,var(--line))}
+.cmp-bad .cmp-label{color:var(--bad)}
+.cmp-good{background:color-mix(in srgb,var(--good) 6%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 30%,var(--line))}
+.cmp-good .cmp-label{color:var(--good)}
+.example{border-radius:20px 20px 20px 6px;padding:16px 20px 18px;background:color-mix(in srgb,var(--c,var(--accent)) 7%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--accent)) 30%,var(--line));display:grid;gap:10px}
+.example .lab{font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.example p{line-height:1.55}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0;background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 18px;border-top:1px solid var(--line);font-size:var(--t-sm);align-items:baseline}
+.timeline li:first-child{border-top:0}
+.timeline time{font-family:var(--font-display);font-size:var(--t-xs);font-weight:500;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.qgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qgrid li{background:var(--surface);border-radius:var(--r) var(--r) var(--r) 6px;box-shadow:inset 0 0 0 1px var(--line);padding:14px 18px;font-size:var(--t-sm);line-height:1.5;position:relative}
+.qgrid li::before{content:"?";font-family:var(--font-display);font-weight:600;color:var(--c,var(--accent));margin-right:8px}
+.ficha{border-radius:var(--r-lg);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);padding:18px 20px;display:grid;gap:12px}
+.ficha-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.ficha-head strong{font-family:var(--font-display);font-weight:500;font-size:var(--t-base)}
+.ficha-head small{color:var(--muted);font-size:var(--t-xs);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tags li{padding:6px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-xs);font-weight:700;line-height:1.35}
+.matrix{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:var(--t-sm)}
+.matrix .ax{font-size:var(--t-xs);font-weight:700;color:var(--muted);display:grid;place-items:center;text-align:center;padding:4px}
+.matrix .q{border-radius:var(--r-sm);padding:14px;min-height:70px;display:grid;align-content:center;font-weight:700;background:color-mix(in srgb,var(--q) 12%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--q) 40%,var(--line))}
+.matrix .q small{font-weight:400;color:var(--muted);font-size:var(--t-xs)}
+.roles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.roles li{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px;display:grid;gap:4px}
+.roles strong{font-size:var(--t-base)}
+.roles p{font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+.checkset{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.checkset-head{display:flex;align-items:center;gap:10px;padding:14px 18px;font-weight:700;font-size:var(--t-sm)}
+.checkset-head .count{margin-left:auto;font-size:var(--t-xs);color:var(--muted);font-variant-numeric:tabular-nums}
+.checkset label{display:grid;grid-template-columns:22px 150px 1fr;gap:12px;align-items:start;padding:11px 18px;border-top:1px solid var(--line);cursor:pointer;font-size:var(--t-sm);line-height:1.5}
+.checkset label:hover{background:var(--tint)}
+.checkset input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--c,var(--accent));cursor:pointer}
+.checkset b{font-weight:700}
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ggrid div{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px;display:grid;gap:4px;border-top:4px solid var(--q)}
+.ggrid strong{font-family:var(--font-display);font-weight:500}
+.ggrid p{font-size:var(--t-sm);color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.pager a{display:grid;gap:4px;padding:14px 18px;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink)}
+.pager a:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.pager a.next{text-align:right;grid-column:2}
+.pager small{font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.pager span{font-size:var(--t-sm);line-height:1.35}
+
+/* Timer */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.presets button{border:0;cursor:pointer;min-height:40px;padding:7px 14px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-xs);font-weight:700;color:var(--muted);display:inline-flex;align-items:center;gap:8px}
+.presets button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.presets button[aria-pressed="true"]{color:var(--ink);background:color-mix(in srgb,var(--c) 14%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--c)}
+.presets small{font-weight:400}
+.stage{background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line);padding:26px 28px 28px;display:grid;gap:22px;position:relative;overflow:hidden}
+.stage::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.stage:fullscreen{border-radius:0;border:0;padding:6vh 6vw;align-content:center;background:var(--bg)}
+.st-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.st-top h2{font-size:var(--t-lg)}
+.st-top .sub{color:var(--muted);font-weight:700}
+.st-top .ia{margin-left:auto}
+.clock{font-family:var(--font-display);font-weight:500;font-size:clamp(4.5rem,17vw,12rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;text-align:center;transition:color .3s}
+.stage:fullscreen .clock{font-size:clamp(6rem,24vw,22rem)}
+.clock.warn{color:var(--p3)}.clock.last{color:var(--bad)}.clock.over{color:var(--bad)}
+.stage.flash{animation:flash 1.2s ease 2}
+@keyframes flash{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--p3) 60%,transparent),var(--shadow)}}
+.now{text-align:center;display:grid;gap:4px}
+.now b{font-size:var(--t-md)}
+.now small{color:var(--muted);font-size:var(--t-sm)}
+.tbar{display:flex;gap:4px}
+.tbar span{height:14px;border-radius:7px;background:color-mix(in srgb,var(--c) 18%,var(--line));position:relative;overflow:hidden;flex:var(--f)}
+.tbar span i{position:absolute;inset:0 auto 0 0;width:var(--w,0%);background:var(--c);border-radius:7px}
+.tbar-labels{display:flex;gap:4px;font-size:var(--t-xs);color:var(--muted)}
+.tbar-labels span{flex:var(--f);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbar-labels span.on{color:var(--ink);font-weight:700}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.ctrl .btn{min-width:120px}
+.grp{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:var(--t-sm);font-weight:700}
+.grp .stepper{display:inline-flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.grp .stepper button{border:0;background:var(--surface);width:34px;height:34px;border-radius:50%;cursor:pointer;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.grp .stepper output{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.stage .callout{font-size:var(--t-sm)}
+.opts{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;font-size:var(--t-sm);color:var(--muted)}
+.opts label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;min-height:40px}
+.opts input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* Prompt builder */
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:8px;list-style:none;margin:0;padding:0}
+.formula li{display:flex;align-items:center;gap:8px}
+.formula li span{padding:7px 14px;border-radius:999px;font-size:var(--t-sm);font-weight:700;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--c)}
+.formula li:not(:last-child)::after{content:"+";color:var(--muted);font-weight:700}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:22px}
+.fields{display:grid;gap:12px}
+.field{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;display:grid;gap:6px;border-left:5px solid var(--c)}
+.field label{font-weight:700;font-size:var(--t-sm)}
+.field small{color:var(--muted);font-size:var(--t-xs)}
+textarea,input[type="text"],select{width:100%;font-size:16px;padding:10px 12px;border-radius:var(--r-sm);border:0;background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);line-height:1.45;resize:vertical}
+textarea:focus,input[type="text"]:focus,select:focus{outline:none;box-shadow:inset 0 0 0 2px var(--accent)}
+.out{position:sticky;top:calc(var(--bar-h) + 24px);display:grid;gap:12px}
+.prompt{margin:0;background:color-mix(in srgb,var(--c,var(--accent)) 7%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,var(--accent)) 30%,var(--line));border-radius:20px 20px 20px 6px;padding:14px 18px 18px}
+.prompt figcaption{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:700;color:var(--muted);margin-bottom:8px;min-height:34px}
+.prompt p{white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}
+.prompt p.ph{color:var(--muted);font-style:italic}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.crit{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.crit li{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;display:grid;gap:4px;align-content:start}
+.crit strong{font-size:var(--t-sm)}
+.crit p{font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+.reg{display:grid;gap:10px}
+.reg .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dec{border-radius:var(--r);padding:14px 16px;display:grid;gap:6px;align-content:start;font-size:var(--t-sm);line-height:1.5;background:color-mix(in srgb,var(--k) 7%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 32%,var(--line))}
+.dec b{color:var(--k);font-size:var(--t-xs)}
+
+/* Diary */
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.meter li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:14px 16px;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:var(--t-sm);line-height:1.4}
+.meter li .ico{color:var(--muted)}
+.meter li.ok{background:color-mix(in srgb,var(--good) 9%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 45%,var(--line))}
+.meter li.ok .ico{color:var(--good)}
+.dtop{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:24px 0 18px}
+.dtop .gname{flex:1 1 260px;display:grid;gap:6px;font-size:var(--t-sm);font-weight:700}
+.entries{display:grid;gap:16px}
+.entry{background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.entry-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 18px;background:color-mix(in srgb,var(--p5) 10%,var(--surface));border-bottom:1px solid var(--line)}
+.entry-head strong{font-family:var(--font-display);font-weight:500}
+.entry-head label{display:inline-flex;align-items:center;gap:8px;font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.entry-head select{width:auto;padding:6px 10px;font-size:15px}
+.entry-head .btn{margin-left:auto}
+.egrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;padding:16px 18px 18px}
+.egrid .full{grid-column:1/-1}
+.egrid label{display:grid;gap:6px;font-size:var(--t-xs);font-weight:700;color:var(--muted)}
+.egrid label.acc{color:var(--good)}.egrid label.ada{color:var(--noai)}.egrid label.rej{color:var(--bad)}
+.empty{padding:28px;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);display:grid;gap:12px;justify-items:start}
+.decl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.decl .fields .field{border-left-color:var(--p7)}
+.note{font-size:var(--t-xs);color:var(--muted)}
+
+/* Assessment */
+.wbar{display:flex;gap:4px;height:22px;margin-bottom:16px}
+.wbar span{border-radius:6px;background:var(--c)}
+.wgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.wcard{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:14px 16px;display:grid;gap:4px;align-content:start;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--c)}
+.wcard .pct{font-family:var(--font-display);font-size:1.5rem;font-weight:500;line-height:1.1}
+.wcard strong{font-size:var(--t-sm);line-height:1.3}
+.wcard small{font-size:var(--t-xs);color:var(--muted)}
+.selfcheck{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.dims{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dim{background:var(--surface);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);padding:16px 18px;display:grid;gap:10px;border-left:5px solid var(--c)}
+.dim-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.dim-head strong{font-size:var(--t-base)}
+.dim-head small{font-size:var(--t-xs);color:var(--muted);font-weight:700}
+.levels{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0;min-width:0}
+.levels legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.levels label{position:relative;cursor:pointer}
+.levels input{position:absolute;opacity:0;width:1px;height:1px}
+.levels label span{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border-radius:999px;font-size:var(--t-xs);font-weight:700;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)}
+.levels input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.levels input:checked + span{color:var(--ink);background:color-mix(in srgb,var(--lv) 16%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--lv)}
+.lv4{--lv:var(--good)}.lv3{--lv:var(--p5)}.lv2{--lv:var(--p4)}.lv1{--lv:var(--bad)}
+.desc{font-size:var(--t-sm);line-height:1.5;color:var(--muted);min-height:1.5em}
+.desc b{color:var(--ink)}
+.summary{position:sticky;top:calc(var(--bar-h) + 24px);background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);border:1px solid var(--line);padding:20px 22px;display:grid;gap:14px}
+.summary h3{font-size:var(--t-sm)}
+.summary .big{font-family:var(--font-display);font-size:2.4rem;font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
+.summary .big small{font-size:1rem;color:var(--muted)}
+.pips{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.pips span{height:10px;border-radius:5px;background:var(--line)}
+.pips span.on{background:var(--c)}
+.summary p{font-size:var(--t-sm);color:var(--muted);line-height:1.5}
+.summary ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:var(--t-sm)}
+.summary li{display:flex;justify-content:space-between;gap:10px}
+.summary li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+
+/* References and footer */
+.refs{list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:80ch}
+.refs li{padding-left:22px;text-indent:-22px;font-size:var(--t-sm);line-height:1.6}
+.refs a{word-break:break-word}
+.footer{margin-top:88px;border-top:1px solid var(--line);padding:28px 0 36px;position:relative}
+.footer::before{content:"";position:absolute;left:0;top:-1px;width:160px;height:3px;background:var(--spectrum)}
+.footer-inner{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start;justify-content:space-between}
+.footer p{font-size:var(--t-xs);color:var(--muted);max-width:70ch;line-height:1.6}
+.footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+.footer nav a{font-size:var(--t-xs);font-weight:700;color:var(--muted);text-decoration:none}
+.footer nav a:hover{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:var(--t-sm);font-weight:700;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:960px){.toast{bottom:calc(88px + env(safe-area-inset-bottom))}}
+
+/* Responsive */
+@media (max-width:1060px){
+  .hero-grid,.two{grid-template-columns:1fr;gap:36px}
+  .plan{max-width:620px}
+  .mcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sess-layout{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:20px}
+  .sess-index{position:sticky;top:var(--bar-h);z-index:20;margin:0 -20px;padding:10px 20px;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .sess-index h2{display:none}
+  .sess-index ol{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none;padding-bottom:2px}
+  .sess-index ol::-webkit-scrollbar{display:none}
+  .sess-index a{grid-template-columns:auto auto;align-items:center;gap:8px;white-space:nowrap;padding:7px 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+  .sess-index a[aria-current="page"]{box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+  .sess-index .dot{margin-top:0;grid-row:auto}
+  .sess-index .ttl{display:none}
+  .sess-index small{color:var(--ink)}
+  .sess{max-width:none}
+  .selfcheck,.builder,.decl{grid-template-columns:1fr}
+  .summary,.out{position:static}
+  .summary{order:-1;box-shadow:none}
+  .wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .meter{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grow-cols{display:none}
+  .grow-row{grid-template-columns:1fr;gap:8px}
+  .grow-phase .node{top:9px;margin-top:0}
+  .grow::before{top:14px}
+  .principles{grid-template-columns:1fr;border-bottom:0}
+  .principle,.principle + .principle{padding:22px 0;border-left:0;border-bottom:1px solid var(--line)}
+  .steps3,.ggrid,.qgrid,.crit,.roles,.compare{grid-template-columns:1fr}
+  .reg .row3{grid-template-columns:1fr}
+  .block{padding-top:56px}
+}
+@media (max-width:640px){
+  .hero{padding:32px 0 44px}
+  .hero .lede{font-size:1.0625rem}
+  .mcards{grid-template-columns:1fr}
+  .plan li a{grid-template-columns:52px minmax(0,1fr) auto;gap:10px;padding:8px 6px}
+  .tsteps li{grid-template-columns:1fr;gap:8px}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+  .checkset label{grid-template-columns:22px 1fr}
+  .checkset label span{grid-column:2}
+  .egrid{grid-template-columns:1fr}
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meter{grid-template-columns:1fr}
+  .stage{padding:22px 16px 22px}
+  .st-top .ia{margin-left:0}
+  .ctrl .btn{min-width:0;flex:1 1 40%}
+  .pager{grid-template-columns:1fr}
+  .pager a.next{grid-column:1}
+  .tbar-labels{display:none}
+  .fact.wide{grid-column:span 2}
+}
+@media (max-width:380px){
+  .brand-text{display:none}
+  .facts{grid-template-columns:1fr}
+  .fact.wide{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Saltar para o conteúdo</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#inicio"><span class="lens" aria-hidden="true"></span><span class="brand-text">Do Problema ao Recurso</span></a>
+    <nav class="nav" id="nav" aria-label="Principal"></nav>
+  </div>
+</header>
+<main id="main" tabindex="-1"><noscript><div class="wrap" style="padding:40px 20px">Esta aplicação precisa de JavaScript ativo.</div></noscript></main>
+<footer class="footer"><div class="wrap footer-inner" id="footer"></div></footer>
+<nav class="tabbar" id="tabbar" aria-label="Navegação"></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Icons ---------- */
+const I = {
+  home:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>',
+  moments:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+  timer:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 2.5h5"/></svg>',
+  prompts:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 4v-4H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/></svg>',
+  diary:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h11a2 2 0 0 1 2 2v15H8a2 2 0 0 1-2-2v-15z"/><path d="M6 17.5a2 2 0 0 1 2-2h11M10 7.5h5M10 11h5"/></svg>',
+  assess:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.8-5.2"/></svg>',
+  refs:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3V4.5z"/><path d="M5 17a3 3 0 0 1 3-3h10.5"/></svg>',
+  copy:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/></svg>',
+  arrow:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  check:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.3 12.3l2.5 2.5 4.9-5.3"/></svg>',
+  shield:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+  info:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>',
+  noai:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8 20h8M4 4l16 16"/></svg>',
+  ai:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></svg>',
+  person:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>',
+  anchor:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><path d="M12 8v13M5 13a7 7 0 0 0 14 0M8.5 11h7"/></svg>',
+  eye:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  plus:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  play:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5z"/></svg>',
+  pause:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg>',
+  reset:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4"/></svg>',
+  expand:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+  next:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5v13l8.5-6.5L6 5.5zM18 5.5v13"/></svg>',
+  trash:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5"/></svg>'
+};
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const iaBadge = v => v === true ? `<span class="ia">${I.ai}Com IA</span>` : v === false ? `<span class="ia no">${I.noai}Sem IA</span>` : "";
+
+/* ---------- Saved state (this browser only) ---------- */
+const KEY = "do-problema-ao-recurso-v1";
+let S = {};
+try { S = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { S = {}; }
+S.diario = S.diario || {};
+const D = S.diario;
+D.grupo = D.grupo || ""; D.entries = Array.isArray(D.entries) ? D.entries : []; D.balanco = Array.isArray(D.balanco) ? D.balanco : ["","",""];
+D.decl = D.decl || {ferramentas:"",finalidade:"",aceitamos:"",adaptamos:"",rejeitamos:""};
+S.builder = S.builder || {}; S.rub = S.rub || {}; S.dua = Array.isArray(S.dua) ? S.dua : [];
+S.groups = S.groups || 6; if (S.sound === undefined) S.sound = true;
+let saveT;
+function save(){ clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); }
+
+/* ---------- Content ---------- */
+const FACTS = [["Unidade curricular","Tecnologias de Apoio"],["Curso","Pós-Graduação em Educação Especial: Domínio Cognitivo e Motor",1],["Docente","Celestino Magalhães"],["Ano letivo","2026/2027"],["Organização","Trabalho em grupo (3–4 estudantes), presencial (online)",1],["Instituição","Instituto Piaget"],["Duração","Cerca de 3h30 numa sessão (ou em duas sessões)",1],["Produtos","Protótipo de recurso educativo, fichas de trabalho 1 a 5 (incluindo o Diário de Prompts) e dois pitches",1]];
+
+const PLAN = [
+  {t:"00:00", n:"Abertura", s:"Desafio, grupos e papéis", d:10, c:"--p7", r:"organizacao", ia:null},
+  {t:"00:10", n:"Momento 1", s:"Empatizar e definir o problema", d:15, c:"--p1", r:"m1", ia:false},
+  {t:"00:25", n:"Pitch 1", s:"Pitch do problema, 3 min por grupo", d:25, c:"--p2", r:"m1", ia:false},
+  {t:"00:50", n:"Momento 2", s:"Idear e escolher a solução", d:15, c:"--p3", r:"m2", ia:false},
+  {t:"01:05", n:"Pausa", s:"", d:10, c:"--line", r:"organizacao", ia:null, pause:1},
+  {ai:1},
+  {t:"01:15", n:"Momento 3", s:"Explorar com a IA e registar o Diário", d:30, c:"--p5", r:"m3", ia:true},
+  {t:"01:45", n:"Momento 4", s:"Prototipar o recurso", d:50, c:"--p6", r:"m4", ia:true},
+  {t:"02:35", n:"Pitch 2", s:"Pitch final (5 min) e discussão (3 min)", d:50, c:"--p6", r:"m4", ia:null},
+  {t:"03:25", n:"Síntese", s:"Reflexão final da turma", d:10, c:"--p4", r:"sintese", ia:null}
+];
+
+const MOMS = [
+  {id:"organizacao", c:"--p7", k:"Antes de começar", t:"Organização da sessão"},
+  {id:"m1", c:"--p1", k:"Momento 1", t:"Empatizar e definir o problema", ph:[["Empatizar","--p1"],["Definir","--p2"]], dur:"15 min + pitch de 3 min", ia:false, prod:"Fichas 1 e 2 e pitch de 3 min", sum:"Do caso real à persona e à pergunta «Como poderemos…?»", timer:["m1","pitch1"]},
+  {id:"m2", c:"--p3", k:"Momento 2", t:"Idear e escolher a solução", ph:[["Idear (divergir e convergir)","--p3"]], dur:"15 min", ia:false, prod:"Ficha 3 (ideia escolhida)", sum:"Muitas ideias em silêncio, depois uma escolha fundamentada.", timer:["m2"]},
+  {id:"m3", c:"--p5", k:"Momento 3", t:"Explorar com a IA", ph:[["Idear","--p3"],["Prototipar","--p5"]], dur:"Cerca de 30 min", ia:true, prod:"Ficha 4 (Diário de Prompts)", sum:"Prompts intencionais e decisões justificadas: aceitar, adaptar, rejeitar.", timer:["m3"]},
+  {id:"m4", c:"--p6", k:"Momento 4", t:"Prototipar e testar", ph:[["Prototipar","--p5"],["Testar","--p6"]], dur:"Cerca de 50 min + pitch de 5 min", ia:true, prod:"Protótipo, Fichas 5 e 6", sum:"Um protótipo que se pode experimentar, testado com os pares.", timer:["m4","pitch2","discussao"]},
+  {id:"sintese", c:"--p4", k:"Fecho", t:"Síntese e depois da sessão", timer:["sintese"]}
+];
+const mom = id => MOMS.find(m => m.id === id);
+
+const DIMS = [
+  {c:"--p1", t:"Com a IA", p:"Usar a IA como apoio à conceção: gerar, reformular e adaptar conteúdos e formatos do recurso.", w:"Momentos 3 e 4"},
+  {c:"--p5", t:"Sobre a IA", p:"Compreender o que a IA faz bem e mal: limites, erros, vieses (incluindo visões capacitistas) e a sua dependência do contexto dado no prompt.", w:"Momento 3 (Diário de Prompts) e discussão final"},
+  {c:"--p6", t:"Para a IA", p:"Preparar-se para decidir num mundo com IA: proteção de dados, transparência no uso, agência humana e preparação dos próprios alunos.", w:"Todos os momentos e síntese final"}
+];
+const WHY = [
+  {i:"person", t:"Para proteger a agência profissional", p:"O problema e a ideia nascem do conhecimento que o professor tem do aluno, algo que nenhuma ferramenta possui."},
+  {i:"anchor", t:"Para evitar a fixação", p:"Estudos recentes indicam que o contacto precoce com sugestões da IA tende a ancorar as ideias e a reduzir a sua diversidade (Doshi & Hauser, 2024; Wadinambiarachchi et al., 2024)."},
+  {i:"eye", t:"Para tornar visível o contributo da IA", p:"Comparando o «antes» e o «depois», o grupo percebe o que a IA acrescentou e o que não acrescentou."}
+];
+const OBJ = ["Identificar e definir um problema de aprendizagem ou de participação, centrado num aluno e no seu contexto, aplicando técnicas de empatia.","Gerar, comparar e selecionar ideias de forma colaborativa, fundamentando a escolha em critérios explícitos.","Construir prompts contextualizados e refiná-los de forma iterativa.","Avaliar criticamente as respostas da IA quanto ao rigor, à adequação, à acessibilidade, aos vieses e às implicações éticas, justificando o que aceitam, adaptam e rejeitam.","Conceber e prototipar um recurso educativo acessível, alinhado com os princípios do Desenho Universal para a Aprendizagem (DUA).","Comunicar a proposta através de pitch e integrar o feedback dos pares numa nova versão do recurso."];
+const DT = [
+  {f:"Empatizar", c:"--p1", m:"Momento 1", q:"Quem é o aluno, o que vive e onde encontra barreiras?", ia:false, p:"Ficha 1 (persona e mapa de empatia)"},
+  {f:"Definir", c:"--p2", m:"Momento 1", q:"Qual é, exatamente, o problema?", ia:false, p:"Ficha 2 e pitch de 3 min"},
+  {f:"Idear", c:"--p3", m:"Momento 2", q:"Que soluções são possíveis? Qual escolhemos e porquê?", ia:false, p:"Ficha 3 (ideia escolhida)"},
+  {f:"Idear e prototipar", c:"--p4", m:"Momento 3", q:"Como pode a IA ajudar a concretizar a nossa ideia?", ia:true, p:"Ficha 4 (Diário de Prompts)"},
+  {f:"Prototipar", c:"--p5", m:"Momento 4", q:"Como fica o recurso, na prática?", ia:true, iaTxt:"Sim, com critério", p:"Protótipo e Ficha 5"},
+  {f:"Testar", c:"--p6", m:"Momento 4 (pitch e discussão)", q:"Funciona para o aluno? O que devemos melhorar?", ia:null, p:"Ficha 6 e plano de melhoria"}
+];
+
+const PF = [
+  {k:"contexto", c:"--p1", t:"Contexto", q:"Quem é o aluno e qual é a situação? Sempre com a persona fictícia.", ex:"Acompanho um aluno de 8 anos, do 3.º ano, que fica muito ansioso nas transições da sala para o recreio. Gosta muito de comboios."},
+  {k:"papel", c:"--p2", t:"Papel", q:"Que perspetiva deve a IA adotar?", ex:"Atua como especialista em comunicação aumentativa e em Desenho Universal para a Aprendizagem."},
+  {k:"tarefa", c:"--p3", t:"Tarefa", q:"O que se pede, exatamente?", ex:"Propõe uma história social de 6 a 8 frases sobre a ida para o recreio."},
+  {k:"formato", c:"--p5", t:"Formato", q:"Como deve ser a resposta?", ex:"Frases curtas, na primeira pessoa, uma ideia por frase, com uma sugestão de pictograma para cada uma."},
+  {k:"restricoes", c:"--p6", t:"Restrições", q:"O que deve ser evitado ou garantido?", ex:"Usa linguagem positiva e descritiva, sem frases imperativas. Não inventes informação clínica."}
+];
+const CRIT = [
+  ["Rigor","A informação está correta? Há afirmações sem fundamento ou inventadas?"],
+  ["Adequação à persona","Responde às necessidades, aos interesses e aos pontos fortes do nosso aluno?"],
+  ["Acessibilidade e DUA","Oferece múltiplos meios de envolvimento, de representação e de ação e expressão (CAST, 2024)?"],
+  ["Linguagem e vieses","A linguagem é respeitosa e centrada na pessoa? Há estereótipos ou visões capacitistas, centradas no défice?"],
+  ["Ética e dados","Respeita a privacidade e a dignidade do aluno? Há riscos na sua utilização?"],
+  ["Exequibilidade","Pode ser usado na escola real, com o tempo e os meios disponíveis?"],
+  ["Autoria","O resultado continua a refletir a ideia e as decisões do grupo?"]
+];
+const EX_PROMPT = "Acompanho um aluno de 8 anos, do 3.º ano (persona fictícia), que fica muito ansioso nas transições da sala para o recreio e que gosta muito de comboios. Atua como especialista em comunicação aumentativa e em Desenho Universal para a Aprendizagem. Propõe uma história social de 6 a 8 frases sobre a ida para o recreio, em frases curtas, na primeira pessoa, com uma ideia por frase e uma sugestão de pictograma para cada uma. Usa linguagem positiva e descritiva, sem frases imperativas, e não inventes informação clínica.";
+const EX_ITER = "Reescreve a história sem a frase \"Tenho de me portar bem e não posso gritar\" e acrescenta uma frase sobre o que posso fazer se me sentir nervoso, com duas opções de escolha.";
+
+const DUA = [
+  ["Envolvimento","O recurso parte dos interesses do aluno e oferece-lhe escolhas?"],
+  ["Representação","A informação está disponível em mais do que um formato (texto, imagem, áudio, pictogramas)?"],
+  ["Ação e expressão","O aluno pode responder ou interagir de mais do que uma forma?"],
+  ["Acesso","Funciona com as tecnologias de apoio que o aluno usa (leitor de ecrã, manípulo, ecrã tátil, por exemplo)?"],
+  ["Autonomia","O aluno consegue usá-lo com o mínimo de ajuda do adulto?"]
+];
+
+const RUB = [
+  {k:"problema", t:"Definição do problema", w:15, m:"Momento 1", c:"--p1", d:["Persona realista e anonimizada; barreira claramente identificada no contexto; ponto de vista e «Como poderemos…?» precisos e acionáveis.","Persona e barreira claras; ponto de vista adequado, mas pouco específico.","Problema genérico; persona pouco desenvolvida.","Problema confuso ou centrado no défice do aluno; sem persona."]},
+  {k:"ideacao", t:"Ideação e escolha", w:15, m:"Momento 2", c:"--p3", d:["Ideias diversas; convergência com critérios explícitos; escolha bem fundamentada e coerente com o problema.","Várias ideias; escolha fundamentada, com critérios pouco explícitos.","Poucas ideias; justificação superficial.","Ideia única ou escolha sem justificação."]},
+  {k:"ia", t:"Uso crítico da IA", w:25, m:"Momento 3", c:"--p5", d:["Prompts estruturados e iterados; registo completo; decisões de aceitar, adaptar e rejeitar justificadas com critérios pedagógicos, éticos e de acessibilidade.","Prompts adequados, com alguma iteração; justificações presentes, mas nem sempre fundamentadas.","Prompts pouco contextualizados; registo incompleto; justificações vagas.","Sem registo ou com aceitação acrítica das respostas."]},
+  {k:"recurso", t:"Qualidade do recurso", w:25, m:"Momento 4", c:"--p6", d:["Recurso funcional, adequado à persona, com aplicação clara do DUA e da acessibilidade; exequível no contexto real.","Recurso adequado e funcional; alguns aspetos de acessibilidade por desenvolver.","Recurso incompleto ou pouco ajustado ao problema.","Recurso inexistente ou desajustado."]},
+  {k:"comunicacao", t:"Comunicação e feedback", w:10, m:"Pitches", c:"--p2", d:["Pitches claros, dentro do tempo e com demonstração; integra o feedback em melhorias concretas.","Pitches claros, com pequenas falhas de tempo ou estrutura; acolhe o feedback.","Pitches pouco estruturados; feedback pouco explorado.","Pitch desorganizado ou ausente."]},
+  {k:"etica", t:"Ética e agência humana", w:10, m:"Transversal", c:"--p7", d:["Nenhum dado identificável; reflexão explícita sobre vieses, privacidade e papel do professor; autoria do grupo evidente.","Cumpre as regras de proteção de dados; reflexão ética pouco aprofundada.","Cumpre as regras mínimas, sem reflexão.","Partilha dados identificáveis ou ignora as questões éticas."]}
+];
+const LV = [[4,"Muito bom"],[3,"Bom"],[2,"Suficiente"],[1,"Insuficiente"]];
+
+const REFS = [
+  'CAST. (2024). <em>Universal Design for Learning Guidelines version 3.0</em>. <a href="https://udlguidelines.cast.org">https://udlguidelines.cast.org</a>',
+  'Doshi, A. R., &amp; Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. <em>Science Advances, 10</em>(28), eadn5290. <a href="https://doi.org/10.1126/sciadv.adn5290">https://doi.org/10.1126/sciadv.adn5290</a>',
+  'Hasso Plattner Institute of Design at Stanford. (2018). <em>Design thinking bootleg</em>. Stanford d.school.',
+  'Miao, F., &amp; Cukurova, M. (2024). <em>AI competency framework for teachers</em>. UNESCO.',
+  'Miao, F., Holmes, W., Huang, R., &amp; Zhang, H. (2021). <em>AI and education: Guidance for policy-makers</em>. UNESCO. <a href="https://doi.org/10.54675/PCSP7350">https://doi.org/10.54675/PCSP7350</a>',
+  'Wadinambiarachchi, S., Kelly, R. M., Pareek, S., Zhou, Q., &amp; Velloso, E. (2024). The effects of generative AI on design fixation and divergent thinking. In <em>Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems</em> (pp. 1–18). ACM. <a href="https://doi.org/10.1145/3613904.3642919">https://doi.org/10.1145/3613904.3642919</a>'
+];
+
+/* Timer presets: steps in minutes from the start */
+const PRE = [
+  {id:"abertura", n:"Abertura", s:"Apresentação do desafio, formação dos grupos e atribuição de papéis", min:10, c:"--p7", ia:null, st:[]},
+  {id:"m1", n:"Momento 1", s:"Empatizar e definir o problema", min:15, c:"--p1", ia:false, st:[[0,5,"Partilhar experiências"],[5,10,"Construir a persona"],[10,15,"Definir o problema"]]},
+  {id:"pitch1", n:"Pitch 1", s:"Pitch do problema", min:3, c:"--p2", ia:false, pg:1, st:[[0,.5,"Quem?"],[.5,1.5,"Qual é a barreira?"],[1.5,2.25,"Porque importa?"],[2.25,3,"A nossa pergunta"]]},
+  {id:"m2", n:"Momento 2", s:"Idear e escolher a solução", min:15, c:"--p3", ia:false, st:[[0,5,"Divergir em silêncio"],[5,10,"Partilhar e agrupar"],[10,15,"Convergir e decidir"]]},
+  {id:"pausa", n:"Pausa", s:"", min:10, c:"--p4", ia:null, st:[]},
+  {id:"m3", n:"Momento 3", s:"Explorar com a IA", min:30, c:"--p5", ia:true, st:[[0,5,"Planear"],[5,25,"Perguntar, analisar, decidir, refinar"],[25,30,"Fazer o balanço"]]},
+  {id:"m4", n:"Momento 4", s:"Prototipar o recurso", min:50, c:"--p6", ia:true, st:[[0,5,"Planear o protótipo"],[5,40,"Construir"],[40,45,"Testar internamente"],[45,50,"Preparar o pitch"]]},
+  {id:"pitch2", n:"Pitch 2", s:"Pitch final", min:5, c:"--p6", ia:null, pg:1, st:[[0,.75,"O problema e a persona"],[.75,1.5,"A ideia escolhida"],[1.5,2.75,"O papel da IA"],[2.75,4.25,"Demonstração"],[4.25,5,"Próximos passos"]]},
+  {id:"discussao", n:"Discussão", s:"Gosto… / Gostaria… / E se…?", min:3, c:"--p2", ia:null, pg:1, st:[]},
+  {id:"sintese", n:"Síntese", s:"Reflexão final da turma", min:10, c:"--p4", ia:null, st:[]}
+];
+const pre = id => PRE.find(p => p.id === id);
+
+/* ---------- Navigation ---------- */
+const NAV = [["inicio","Início","home"],["m1","Momentos","moments"],["cronometro","Cronómetro","timer"],["prompts","Prompts","prompts"],["diario","Diário","diary"],["avaliacao","Avaliação","assess"],["referencias","Referências","refs"]];
+const TABS = [["inicio","Início","home"],["m1","Momentos","moments"],["cronometro","Tempo","timer"],["prompts","Prompts","prompts"],["diario","Diário","diary"],["avaliacao","Avaliar","assess"]];
+const MOM_IDS = MOMS.map(m => m.id);
+const section = r => MOM_IDS.includes(r) ? "m1" : r;
+
+document.getElementById("nav").innerHTML = NAV.map(([h,t]) => `<a href="#${h}" data-sec="${h}">${t}</a>`).join("");
+document.getElementById("tabbar").innerHTML = TABS.map(([h,t,i]) => `<a href="#${h}" data-sec="${h}">${I[i]}<span>${t}</span></a>`).join("");
+document.getElementById("footer").innerHTML = `<p>Guião da atividade «Do Problema ao Recurso», de Celestino Magalhães (Instituto Piaget), para a UC Tecnologias de Apoio da Pós-Graduação em Educação Especial: Domínio Cognitivo e Motor, 2026/2027. O que escrevem no Diário e na avaliação fica guardado apenas neste navegador.</p><nav aria-label="Mapa do site">${NAV.map(([h,t]) => `<a href="#${h}">${t}</a>`).join("")}<a href="#organizacao">Organização</a><a href="#sintese">Síntese</a></nav>`;
+
+/* ---------- Toast and copy ---------- */
+const toastEl = document.getElementById("toast");
+let toastT;
+function toast(msg){ toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("show"), 2600); }
+async function copyText(text, btn){
+  try { await navigator.clipboard.writeText(text); if (btn){ btn.classList.add("done"); const l = btn.querySelector("span"); const old = l ? l.textContent : ""; if (l) l.textContent = "Copiado"; setTimeout(() => { btn.classList.remove("done"); if (l) l.textContent = old; }, 1600); } toast("Copiado para a área de transferência"); }
+  catch (e) { toast("Não foi possível copiar. Selecionem o texto e copiem-no manualmente."); }
+}
+
+/* ---------- Pages ---------- */
+function pInicio(){
+  const plan = PLAN.map(p => p.ai ? `<li class="ai-line" aria-label="A partir daqui, com IA">A IA entra aqui</li>` :
+    `<li class="${p.pause ? "pause" : ""}"><a href="#${p.r}" style="--c:var(${p.c})"><time>${p.t}</time><span class="what"><b>${p.n}</b><small>${p.s ? p.s + " · " : ""}${p.d} min</small></span>${p.ia === false ? `<span class="ia no">Sem IA</span>` : p.ia === true ? `<span class="ia">Com IA</span>` : `<span></span>`}</a></li>`).join("");
+  const cards = MOMS.filter(m => m.ph).map(m => `<li><a class="mcard" href="#${m.id}" style="--c:var(${m.c})"><span class="num">${m.k.slice(-1)}</span><h3>${m.t}</h3><span class="row">${m.ph.map(([f,c]) => `<span class="chip" style="--c:var(${c})">${f}</span>`).join("")}</span><span class="row"><span class="pill">${m.dur}</span>${iaBadge(m.ia)}</span><p>${m.sum}</p><p><strong>Produto:</strong> ${m.prod}</p><span class="go">Abrir o momento ${I.arrow}</span></a></li>`).join("");
+  return `
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="pill">UC Tecnologias de Apoio · Educação Especial</span>
+      <h1 id="h1" tabindex="-1">Do problema ao recurso</h1>
+      <p class="lede">Uma atividade de Design Thinking em quatro momentos. Os estudantes identificam um problema da sua prática em Educação Especial e escolhem uma solução sem IA. Só depois recorrem à IA, de forma crítica, para criar um recurso educativo inclusivo.</p>
+      <figure class="question"><figcaption>Princípio orientador</figcaption><blockquote>Pensar primeiro, perguntar depois.</blockquote></figure>
+      <div class="actions"><a class="btn btn-primary" href="#m1">Ver os quatro momentos ${I.arrow}</a><a class="btn btn-ghost" href="#cronometro">${I.timer}Abrir o cronómetro</a></div>
+    </div>
+    <div class="plan" aria-label="Mapa da sessão">
+      <div class="plan-head"><strong>Mapa da sessão</strong><span class="pill">Cerca de 3h35 · seis grupos</span></div>
+      <ol>${plan}</ol>
+    </div>
+  </div></section>
+  <div class="wrap">
+    <dl class="facts">${FACTS.map(([a,b,w]) => `<div class="fact${w ? " wide" : ""}"><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>
+
+    <section class="block two">
+      <div class="prose"><div class="block-head" style="margin-bottom:0"><h2>O desafio</h2></div>
+        <p>Cada grupo vai conceber um recurso educativo para utilizar com os seus alunos, partindo de um problema real da prática em Educação Especial. O percurso segue as fases do Design Thinking e está organizado em quatro momentos.</p>
+        <p>Nos dois primeiros momentos, o grupo trabalha <strong>sem inteligência artificial (IA)</strong>: identifica o problema e escolhe a ideia de solução apenas com o seu conhecimento profissional. No terceiro, recorre à IA para perceber de que forma ela pode ajudar a concretizar essa ideia, registando os prompts que constrói e justificando o que aceita e o que rejeita. No quarto, cria o recurso e apresenta-o à turma, para o discutir em conjunto.</p>
+      </div>
+      <div><div class="block-head" style="margin-bottom:14px"><h2>Objetivos de aprendizagem</h2><p class="lead">No final da atividade, os estudantes deverão ser capazes de:</p></div>
+        <ul class="objs">${OBJ.map(o => `<li>${I.check}<span>${o}</span></li>`).join("")}</ul></div>
+    </section>
+
+    <section class="block"><div class="block-head"><h2>Os quatro momentos</h2><p class="lead">Dois momentos sem IA, dois com IA. Toquem num momento para ver os passos, os exemplos e as fichas.</p></div>
+      <ul class="mcards">${cards}</ul></section>
+
+    <section class="block"><div class="block-head"><h2>Trabalhar com, sobre e para a IA</h2><p class="lead">Três dimensões da relação entre educação e IA, inspiradas no enquadramento da UNESCO (Miao et al., 2021), que atravessam o trabalho do professor de Educação Especial.</p></div>
+      <div class="principles">${DIMS.map(d => `<div class="principle" style="--c:var(${d.c})"><span class="mark"></span><h3>${d.t}</h3><p>${d.p}</p><span class="where">Onde acontece: ${d.w}</span></div>`).join("")}</div>
+      <p class="lead" style="margin-top:18px;max-width:72ch">Esta articulação dialoga com o referencial de competências em IA para professores da UNESCO, em particular com as dimensões «mentalidade centrada no ser humano», «ética da IA» e «pedagogia com IA» (Miao & Cukurova, 2024).</p>
+    </section>
+
+    <section class="block"><div class="block-head"><h2>Porque começamos sem IA?</h2></div>
+      <ul class="steps3">${WHY.map(w => `<li>${I[w.i]}<strong>${w.t}</strong><p>${w.p}</p></li>`).join("")}</ul></section>
+
+    <section class="block"><div class="block-head"><h2>O Design Thinking como fio condutor</h2><p class="lead">O Design Thinking é uma abordagem de resolução de problemas centrada nas pessoas, organizada em cinco fases: empatizar, definir, idear, prototipar e testar (Hasso Plattner Institute of Design at Stanford, 2018). Aqui, a pessoa no centro é o aluno, e o recurso só é bom se funcionar para ele.</p></div>
+      <div class="grow-cols" aria-hidden="true"><span>Fase</span><span>Pergunta orientadora</span><span>Produto</span></div>
+      <ol class="grow">${DT.map(r => `<li class="grow-row" style="--c:var(${r.c})"><div class="grow-phase"><span class="node"></span><strong>${r.f}</strong><span>${r.m}</span></div><div class="grow-q"><span>${r.q}</span>${r.ia === true ? `<span class="ia">${I.ai}${r.iaTxt || "Com IA"}</span>` : r.ia === false ? `<span class="ia no">${I.noai}Sem IA</span>` : ""}</div><div class="grow-p">${r.p}</div></li>`).join("")}</ol>
+      <div class="callout k-info" style="margin-top:20px"><div class="ch">${I.info}As fases não são estanques</div><p>Se, no Momento 3, o grupo perceber que o problema estava mal definido, deve voltar atrás. Iterar faz parte do processo e deve ficar registado nas fichas.</p></div>
+    </section>
+
+    <section class="block closing"><blockquote>A IA trabalha para a ideia do grupo, e não o contrário.</blockquote><p>No final do Momento 2, a ideia escolhida fica registada na Ficha 3. É a referência para avaliar o contributo da IA no momento seguinte.</p><div class="actions"><a class="btn btn-primary" href="#organizacao">Preparar a sessão ${I.arrow}</a><a class="btn btn-ghost" href="#prompts">${I.prompts}Construir um prompt</a></div></section>
+  </div>`;
+}
+
+/* Moment helpers */
+const tsteps = arr => `<ol class="tsteps">${arr.map(([t,h,p]) => `<li><span class="tm">${t}</span><div><strong>${h}</strong>${p}</div></li>`).join("")}</ol>`;
+const blist = arr => `<ul class="blist">${arr.map(x => `<li><span>${x}</span></li>`).join("")}</ul>`;
+const qgrid = arr => `<ul class="qgrid">${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
+const callout = (k, icon, h, body) => `<div class="callout ${k}"><div class="ch">${I[icon]}${h}</div>${body}</div>`;
+const timeline = arr => `<ol class="timeline">${arr.map(([t,x]) => `<li><time>${t}</time><span>${x}</span></li>`).join("")}</ol>`;
+const ficha = (n, t, sub, fields, extra) => `<div class="ficha"><div class="ficha-head"><strong>Ficha ${n} · ${t}</strong><small>${sub}</small></div><ul class="tags">${fields.map(f => `<li>${f}</li>`).join("")}</ul>${extra || ""}</div>`;
+const timerBtns = m => (m.timer || []).map(id => `<button class="btn btn-ghost btn-sm" type="button" data-timer="${id}">${I.timer}${pre(id).n} · ${pre(id).min} min</button>`).join("");
+
+const BODY = {
+organizacao: () => `
+  <h3>Cronograma</h3>
+  ${timeline([["00:00–00:10","<strong>Abertura</strong> · Apresentação do desafio, formação dos grupos e atribuição de papéis"],["00:10–00:25","<strong>Momento 1</strong> · Empatizar e definir o problema · <span class=\"ia no\">Sem IA</span>"],["00:25–00:50","<strong>Pitch 1</strong> · Pitch do problema (3 min por grupo) · <span class=\"ia no\">Sem IA</span>"],["00:50–01:05","<strong>Momento 2</strong> · Idear e escolher a solução · <span class=\"ia no\">Sem IA</span>"],["01:05–01:15","<strong>Pausa</strong>"],["01:15–01:45","<strong>Momento 3</strong> · Explorar com a IA e registar o Diário de Prompts · <span class=\"ia\">Com IA</span>"],["01:45–02:35","<strong>Momento 4</strong> · Prototipar o recurso · <span class=\"ia\">Com IA</span>"],["02:35–03:25","<strong>Pitch 2</strong> · Pitch final (5 min) e discussão coletiva (3 min) por grupo"],["03:25–03:35","<strong>Síntese</strong> · Reflexão final da turma"]])}
+  <p class="note">Tempos calculados para seis grupos. Os Momentos 1 e 2 têm duração fixa de 15 minutos; as durações dos Momentos 3 e 4 são indicativas e podem ser ajustadas ao tempo disponível.</p>
+  <h3>Papéis no grupo</h3>
+  <ul class="roles"><li><strong>Guardião/ã do tempo</strong><p>Controla o cronómetro e avisa o grupo quando faltam 5 minutos e 1 minuto.</p></li><li><strong>Relator/a</strong><p>Regista as decisões nas fichas de trabalho.</p></li><li><strong>Porta-voz</strong><p>Apresenta o pitch. Deve ser uma pessoa diferente no pitch 1 e no pitch 2.</p></li><li><strong>Advogado/a do aluno</strong><p>Pergunta, em cada decisão: «Isto funciona para o nosso aluno?». No Momento 3, assume também o papel de auditor/a da IA.</p></li></ul>
+  <p class="note">Em grupos de três, o relator acumula o papel de guardião do tempo.</p>
+  <h3>Materiais</h3>
+  ${blist(["Fichas de trabalho 1 a 6 (anexos do guião).","Cronómetro visível para toda a turma (projetado). <a href=\"#cronometro\">Usem o cronómetro desta app.</a>","A partir do Momento 3: um computador ou tablet por grupo, com acesso a ferramentas de IA, preferencialmente através da conta institucional.","Acesso ao Padlet da UC para a partilha final."])}
+  <h3>Regras de funcionamento</h3>
+  ${callout("k-noai","noai","Momentos 1 e 2: sem IA","<p>Computadores fechados e telemóveis guardados. O trabalho faz-se com papel, post-its e o conhecimento profissional do grupo. A regra inclui os assistentes de IA integrados em motores de pesquisa, processadores de texto e quadros colaborativos.</p>")}
+  ${callout("k-bad","shield","Proteção de dados: em todos os momentos","<ul><li>Nunca introduzir numa ferramenta de IA dados que identifiquem alunos, famílias ou escolas: nomes, fotografias, voz, datas de nascimento, localidades ou excertos de documentos do processo do aluno.</li><li>Trabalhar sempre com uma persona fictícia, inspirada na experiência do grupo, mas não identificável.</li><li>Preferir ferramentas com conta institucional e verificar as condições de utilização (idade mínima e utilização dos dados para treino do modelo).</li><li>Se o recurso final implicar que os alunos usem diretamente uma ferramenta de IA, confirmar que esta é adequada à sua idade e autorizada pela escola.</li></ul>")}`,
+m1: () => `
+  <h3>Como fazer</h3>
+  ${tsteps([["0–5 min","Partilhar experiências","Cada elemento descreve, em um minuto, uma situação real da sua prática em que um aluno ficou de fora de uma aprendizagem ou atividade. O grupo escolhe a situação com mais potencial."],["5–10 min","Construir a persona","A partir da situação escolhida, criar um aluno fictício: nome inventado, idade, ano de escolaridade, interesses, pontos fortes e barreiras. Preencher o mapa de empatia: o que o aluno diz (ou comunica), pensa, faz e sente (Ficha 1)."],["10–15 min","Definir o problema","Escrever a declaração de ponto de vista e reformulá-la como uma pergunta «Como poderemos…?» (Ficha 2). Preparar o pitch."]])}
+  ${callout("k-noai","info","O problema é a barreira, não o aluno","<p>O problema não é o diagnóstico do aluno, mas a barreira que ele encontra no contexto, no recurso ou na atividade.</p>")}
+  <div class="compare"><div class="cmp cmp-bad"><span class="cmp-label">Não é um problema de design</span><p>«O João tem dislexia.»</p></div><div class="cmp cmp-good"><span class="cmp-label">Já é um problema de design</span><p>«O João não consegue acompanhar as instruções escritas das fichas de Ciências.»</p></div></div>
+  <div class="example"><span class="lab">Exemplo</span><p><strong>Ponto de vista:</strong> O Tiago (nome fictício, 8 anos, 3.º ano) precisa de antecipar o que vai acontecer na transição da sala para o recreio, porque a mudança inesperada de espaço e de ruído o deixa ansioso e o leva a recusar sair da sala.</p><p><strong>Como poderemos…</strong> ajudar o Tiago a antecipar e a viver com tranquilidade a transição para o recreio?</p></div>
+  <h3>Pitch de 3 minutos</h3>
+  ${timeline([["0:00–0:30","<strong>Quem?</strong> Apresentar a persona."],["0:30–1:30","<strong>Qual é a barreira?</strong> Descrever uma situação concreta: quando, onde e com quem."],["1:30–2:15","<strong>Porque importa?</strong> Impacto na aprendizagem, na participação e no bem-estar do aluno."],["2:15–3:00","<strong>A nossa pergunta:</strong> «Como poderemos…?»"]])}
+  <p class="note">Sem diapositivos: apenas a voz e a Ficha 2. Se houver tempo, a turma faz uma pergunta de clarificação a cada grupo.</p>
+  <h3>Perguntas de facilitação</h3>
+  ${qgrid(["Onde e quando, exatamente, o aluno fica de fora?","A barreira está no aluno ou no contexto?","Como saberia o próprio aluno que o problema ficou resolvido?"])}
+  <h3>Fichas deste momento</h3>
+  ${ficha(1,"Persona e mapa de empatia","Empatizar · Sem IA",["Nome fictício e idade","Ano de escolaridade e contexto","Interesses e pontos fortes","Barreiras à aprendizagem e à participação","O que já foi tentado","Quem mais está envolvido","Mapa de empatia: diz (ou comunica), pensa, faz, sente"],`<p class="note">A persona é fictícia: não incluam dados que permitam identificar alunos reais.</p>`)}
+  ${ficha(2,"Definição do problema e pitch 1","Definir · Sem IA",["Ponto de vista: [persona] precisa de [necessidade] porque [descoberta sobre o aluno]","Como poderemos…?","Plano do pitch (3 minutos)","Porta-voz do pitch 1"])}`,
+m2: () => `
+  <h3>Como fazer</h3>
+  ${tsteps([["0–5 min","Divergir em silêncio","Cada elemento escreve ideias em post-its, uma por post-it, sem falar. Vale a quantidade: a meta é chegar a, pelo menos, cinco ideias por pessoa. Ideias improváveis são bem-vindas."],["5–10 min","Partilhar e agrupar","Cada elemento lê as suas ideias em voz alta; o grupo agrupa as semelhantes e combina-as. Nesta fase não se critica: constrói-se a partir das ideias dos outros («sim, e…»)."],["10–15 min","Convergir e decidir","Cada elemento tem três votos. As ideias mais votadas passam para a matriz impacto × exequibilidade. O grupo escolhe uma ideia, justifica a escolha e define como saberá que o recurso resultou (Ficha 3)."]])}
+  <h3>Matriz impacto × exequibilidade</h3>
+  <div class="matrix" role="table" aria-label="Matriz impacto por exequibilidade"><span class="ax"></span><span class="ax">Exequibilidade baixa</span><span class="ax">Exequibilidade alta</span><span class="ax">Impacto alto</span><span class="q" style="--q:var(--p4)">Projeto ambicioso<small>Grande efeito, difícil de concretizar</small></span><span class="q" style="--q:var(--good)">Prioridade<small>Grande efeito, ao alcance do grupo</small></span><span class="ax">Impacto baixo</span><span class="q" style="--q:var(--bad)">Descartar<small>Pouco efeito, difícil</small></span><span class="q" style="--q:var(--p6)">Complemento<small>Pouco efeito, fácil</small></span></div>
+  <h3>Critérios para a escolha</h3>
+  ${blist(["Responde diretamente ao «Como poderemos…?».","Parte dos interesses e dos pontos fortes da persona.","Pode ser concretizada na escola real, com os meios disponíveis.","Reduz barreiras para o aluno e, idealmente, beneficia também os colegas (DUA)."])}
+  <h3>Perguntas de facilitação</h3>
+  ${qgrid(["Que ideia teriam se não houvesse limites de tempo nem de dinheiro?","Como resolveria isto um professor de outra área, ou um terapeuta?","A ideia escolhida aproveita os interesses do aluno?"])}
+  ${callout("k-good","check","Antes de abrir o computador","<p>No final do Momento 2, a ideia escolhida fica registada na Ficha 3. É a referência para avaliar o contributo da IA no momento seguinte: a IA trabalha para a ideia do grupo, e não o contrário.</p>")}
+  <h3>Ficha deste momento</h3>
+  ${ficha(3,"Ideação e seleção","Idear · Sem IA",["Ideias geradas (lista ou fotografia dos post-its)","Matriz impacto × exequibilidade","Ideia escolhida","Porque a escolhemos","Saberemos que resultou se…"])}`,
+m3: () => `
+  <h3>Como fazer</h3>
+  ${tsteps([["0–5 min","Planear","A partir da Ficha 3, definir duas ou três tarefas concretas em que a IA pode ajudar: gerar conteúdos, adaptar a linguagem, sugerir formatos alternativos, criar imagens ou rever a acessibilidade, por exemplo."],["5–25 min","Perguntar, analisar, decidir, refinar","Para cada tarefa: escrever o prompt, analisar a resposta com os critérios, decidir o que aceitar, adaptar ou rejeitar e, se necessário, reformular o prompt. Registar tudo no Diário de Prompts (Ficha 4)."],["25–30 min","Fazer o balanço","Responder às perguntas de reflexão da Ficha 4: o que mudou na ideia, que limitações e vieses foram detetados e que decisões só o grupo podia tomar."]])}
+  ${callout("k-ai","diary","Requisitos mínimos do Diário de Prompts","<ul><li>Pelo menos três prompts, transcritos na íntegra, com a ferramenta utilizada em cada um.</li><li>Pelo menos uma iteração: um prompt reformulado a partir de uma resposta anterior.</li><li>Pelo menos uma rejeição justificada.</li></ul>")}
+  <div class="btnrow"><a class="btn btn-primary btn-sm" href="#prompts">${I.prompts}Construtor de prompts</a><a class="btn btn-ghost btn-sm" href="#diario">${I.diary}Diário de Prompts digital</a></div>
+  <h3>Critérios para aceitar, adaptar ou rejeitar</h3>
+  <ul class="crit">${CRIT.map(([a,b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join("")}</ul>
+  <h3>Perguntas de facilitação</h3>
+  ${qgrid(["Porque aceitaram esta sugestão? Que critério usaram?","O que é que a IA não sabe sobre o vosso aluno?","Esta frase seria compreendida pelo vosso aluno?","A IA mudou a vossa ideia? Para melhor ou para pior?"])}
+  <h3>Ficha deste momento</h3>
+  ${ficha(4,"Diário de Prompts","Explorar com a IA · Com IA",["Prompt n.º e iteração","Ferramenta","Objetivo","Prompt (texto integral)","Síntese da resposta","Aceitámos","Adaptámos","Rejeitámos","Justificação","Balanço do Momento 3"],`<a class="goto" href="#diario">Preencher o Diário nesta app ${I.arrow}</a>`)}`,
+m4: () => `
+  <h3>Como fazer</h3>
+  ${tsteps([["0–5 min","Planear o protótipo","Decidir qual é a versão mínima que demonstra a ideia e distribuir tarefas. Um protótipo não precisa de estar acabado: precisa de poder ser experimentado."],["5–40 min","Construir","Criar o recurso com as ferramentas digitais ou analógicas mais adequadas. A IA pode continuar a ser usada; os novos prompts relevantes são acrescentados à Ficha 4."],["40–45 min","Testar internamente","O advogado do aluno percorre o recurso como se fosse a persona. O grupo verifica a lista DUA."],["45–50 min","Preparar o pitch","Completar a Ficha 5 e ensaiar."]])}
+  <h3>Lista de verificação DUA</h3>
+  <div class="checkset" id="dua"><div class="checkset-head">Verifiquem o protótipo<span class="count" id="dua-count"></span></div>${DUA.map(([a,b],i) => `<label><input type="checkbox" data-dua="${i}" ${S.dua.includes(i) ? "checked" : ""}><b>${a}</b><span>${b}</span></label>`).join("")}</div>
+  <h3>Pitch final de 5 minutos</h3>
+  ${timeline([["0:00–0:45","<strong>O problema e a persona</strong> (recapitular)."],["0:45–1:30","<strong>A ideia escolhida</strong> e porquê."],["1:30–2:45","<strong>O papel da IA:</strong> um ou dois prompts-chave, o que aceitámos, adaptámos e rejeitámos, e porquê."],["2:45–4:15","<strong>Demonstração</strong> do recurso."],["4:15–5:00","<strong>Próximos passos:</strong> como vamos testá-lo com alunos e o que vamos observar."]])}
+  <h3>Discussão coletiva (3 minutos por grupo)</h3>
+  <p>Durante cada pitch, os restantes estudantes preenchem a Ficha 6. No final, o docente modera a discussão e o grupo regista as sugestões que pretende integrar.</p>
+  <div class="ggrid"><div style="--q:var(--good)"><strong>Gosto…</strong><p>O que funciona.</p></div><div style="--q:var(--p4)"><strong>Gostaria…</strong><p>O que melhorar.</p></div><div style="--q:var(--p1)"><strong>E se…?</strong><p>Uma nova possibilidade.</p></div></div>
+  <h3>Fichas deste momento</h3>
+  ${ficha(5,"Ficha do recurso e pitch final","Prototipar e testar",["Nome do recurso","Destinatário (a persona)","Objetivo do recurso","Descrição e modo de utilização","Ferramentas utilizadas","Como vamos testá-lo com alunos e o que vamos observar","Lista de verificação DUA","Declaração de uso de IA","Plano do pitch final","Porta-voz do pitch final"],`<a class="goto" href="#diario">Gerar a declaração de uso de IA a partir do Diário ${I.arrow}</a>`)}
+  ${ficha(6,"Feedback de pares","Testar · Preenchimento individual",["Grupo","Gosto… (o que funciona)","Gostaria… (o que melhorar)","E se…? (uma nova possibilidade)"],`<p class="note">Preencham uma linha por grupo. Sejam específicos: o feedback deve ajudar o grupo a melhorar o recurso.</p>`)}`,
+sintese: () => `
+  <h3>Síntese final da turma (10 minutos)</h3>
+  ${qgrid(["Em que momento a IA foi mais útil? E menos útil?","O que teria sido diferente se tivéssemos começado pela IA?","Que decisões do professor de Educação Especial a IA não pode substituir?","Como prepararíamos os nossos alunos para usar a IA de forma crítica?"])}
+  <h3>Depois da sessão</h3>
+  ${tsteps([["1","Integrar o feedback","Integrar o feedback dos pares numa segunda versão do recurso."],["2","Testar com alunos","Testar o recurso com alunos, com conhecimento da escola e, quando necessário, autorização dos encarregados de educação, observando os indicadores definidos na Ficha 3."],["3","Publicar","Publicar no Padlet da UC o recurso, o Diário de Prompts (Ficha 4) e a Ficha do Recurso (Ficha 5)."],["4","Declarar o uso de IA","Aproveitar o Diário de Prompts como base para a declaração de uso de IA do projeto final da UC."]])}
+  <div class="btnrow"><a class="btn btn-ghost btn-sm" href="#diario">${I.diary}Copiar o Diário e a declaração</a><a class="btn btn-ghost btn-sm" href="#avaliacao">${I.assess}Ver a rubrica de avaliação</a></div>`
+};
+const OBJ_M = {
+  organizacao:"Preparar a sala, os grupos e as regras antes do Momento 1.",
+  m1:"Compreender quem é o aluno, o que vive e onde encontra barreiras, e transformar essa compreensão num problema claro e acionável.",
+  m2:"Gerar o maior número possível de ideias de resposta ao «Como poderemos…?» e escolher uma, de forma fundamentada.",
+  m3:"Perceber de que forma a IA pode ajudar a concretizar a ideia escolhida, construindo prompts de forma intencional e avaliando criticamente cada resposta.",
+  m4:"Construir uma versão funcional do recurso (um protótipo) e testá-la com os pares, através do pitch e da discussão coletiva.",
+  sintese:"Fechar a sessão com uma reflexão sobre o papel da IA e planear os passos seguintes."
+};
+
+function pMomento(id){
+  const m = mom(id), i = MOM_IDS.indexOf(id), prev = MOMS[i-1], next = MOMS[i+1];
+  const idx = MOMS.map(x => `<li><a href="#${x.id}" style="--c:var(${x.c})" ${x.id === id ? 'aria-current="page"' : ""}><span class="dot"></span><small>${x.k}</small><span class="ttl">${x.t}</span></a></li>`).join("");
+  return `<div class="wrap sess-layout">
+    <nav class="sess-index" aria-label="Momentos da atividade"><h2>Momentos da atividade</h2><ol>${idx}</ol></nav>
+    <article class="sess" style="--c:var(${m.c})">
+      <header class="sess-head" style="padding-top:8px">
+        <div class="sess-meta">${(m.ph || []).map(([f,c]) => `<span class="chip" style="--c:var(${c})">${f}</span>`).join("")}${m.dur ? `<span class="pill">${m.dur}</span>` : ""}${iaBadge(m.ia)}</div>
+        <h1 id="h1" tabindex="-1"><span style="color:var(--muted);font-size:.6em;display:block;margin-bottom:6px">${m.k}</span>${m.t}</h1>
+        ${m.timer ? `<div class="btnrow">${timerBtns(m)}</div>` : ""}
+      </header>
+      <div class="panel objective"><h2>Objetivo</h2><p>${OBJ_M[id]}</p></div>
+      <div class="sess-body">${BODY[id]()}</div>
+      <nav class="pager" aria-label="Momento anterior e seguinte">${prev ? `<a href="#${prev.id}"><small>Anterior</small><span>${prev.k} · ${prev.t}</span></a>` : ""}${next ? `<a class="next" href="#${next.id}"><small>Seguinte</small><span>${next.k} · ${next.t}</span></a>` : ""}</nav>
+    </article></div>`;
+}
+
+function pCron(){
+  return `<div class="wrap"><header class="page-head"><h1 id="h1" tabindex="-1">Cronómetro da sessão</h1><p>Para projetar na sala. Escolham o momento: o cronómetro mostra o passo em curso e avisa quando faltam 5 minutos e 1 minuto. Nos pitches, passa de grupo em grupo.</p></header>
+    <div class="presets" role="group" aria-label="Momento a cronometrar">${PRE.map(p => `<button type="button" data-pre="${p.id}" style="--c:var(${p.c})" aria-pressed="false">${p.n} <small>${p.min} min</small></button>`).join("")}</div>
+    <section class="stage" id="stage" aria-label="Cronómetro"></section>
+    <p class="note" style="margin-top:12px">Atalhos: barra de espaços para iniciar ou pausar, R para repor, N para o grupo seguinte.</p></div>`;
+}
+
+function pPrompts(){
+  return `<div class="wrap"><header class="page-head"><h1 id="h1" tabindex="-1">Construtor de prompts</h1><p>Um bom prompt dá à IA o contexto que ela não tem. Preencham os cinco elementos, sempre com a persona fictícia, e levem o prompt para o Diário.</p></header>
+    <section class="block" style="padding-top:28px">
+      <ol class="formula" aria-label="Estrutura do prompt">${PF.map(f => `<li><span style="--c:var(${f.c})">${f.t}</span></li>`).join("")}</ol>
+      <div class="builder">
+        <div class="fields">${PF.map(f => `<div class="field" style="--c:var(${f.c})"><label for="pf-${f.k}">${f.t}</label><small>${f.q}</small><textarea id="pf-${f.k}" data-pf="${f.k}" rows="3" placeholder="${esc(f.ex)}">${esc(S.builder[f.k] || "")}</textarea></div>`).join("")}
+          <div class="btnrow"><button class="btn btn-ghost btn-sm" type="button" id="pf-ex">Preencher com o exemplo</button><button class="btn btn-ghost btn-sm" type="button" id="pf-clear">Limpar</button></div></div>
+        <div class="out">
+          <figure class="prompt" style="--c:var(--p5)"><figcaption>${I.prompts}O vosso prompt<button class="copy" type="button" id="pf-copy">${I.copy}<span>Copiar</span></button></figcaption><p id="pf-out"></p></figure>
+          <button class="btn btn-primary" type="button" id="pf-diary">${I.diary}Levar para o Diário de Prompts</button>
+          ${callout("k-bad","shield","Antes de enviar à IA","<ul><li>A persona é fictícia e o prompt não tem nomes, datas de nascimento, escolas ou localidades.</li><li>Usam a conta institucional.</li><li>Vão analisar a resposta com os sete critérios abaixo.</li></ul>")}
+        </div>
+      </div>
+    </section>
+    <section class="block"><div class="block-head"><h2>Critérios para aceitar, adaptar ou rejeitar</h2><p class="lead">A pergunta a fazer a cada resposta da IA.</p></div>
+      <ul class="crit">${CRIT.map(([a,b]) => `<li><strong>${a}</strong><p>${b}</p></li>`).join("")}</ul></section>
+    <section class="block"><div class="block-head"><h2>Exemplo de registo</h2><p class="lead">Um registo completo, com uma iteração. Reparem que a IA não cumpriu uma das restrições do prompt: é preciso verificar sempre.</p></div>
+      <div class="reg">
+        <figure class="prompt" style="--c:var(--p5)"><figcaption>${I.prompts}Prompt 1 · assistente conversacional (conta institucional)<button class="copy" type="button" data-copy="ex1">${I.copy}<span>Copiar</span></button></figcaption><p>${esc(EX_PROMPT)}</p></figure>
+        <p class="note">Objetivo: gerar uma primeira versão da história social sobre a ida para o recreio.</p>
+        <div class="row3"><div class="dec" style="--k:var(--good)"><b>Aceitámos</b>A estrutura em frases curtas, na primeira pessoa, e a sequência temporal clara.</div><div class="dec" style="--k:var(--noai)"><b>Adaptámos</b>Substituímos «a campainha» por «o toque de saída», o sinal usado na escola, e reforçámos a presença do comboio, que a IA só referia numa frase.</div><div class="dec" style="--k:var(--bad)"><b>Rejeitámos</b>A frase «Tenho de me portar bem e não posso gritar» e uma imagem gerada que representava o aluno de forma estereotipada.</div></div>
+        <div class="dec" style="--k:var(--p7)"><b>Justificação</b>A frase rejeitada é normativa e centrada no comportamento, contraria o caráter descritivo das histórias sociais e não cumpre uma das restrições do prompt (a IA nem sempre segue as instruções: é preciso verificar). A imagem reforçava um estereótipo. As adaptações aproximam o recurso do contexto real do aluno.</div>
+        <figure class="prompt" style="--c:var(--p3)"><figcaption>${I.prompts}Prompt 2 · iteração do prompt 1<button class="copy" type="button" data-copy="ex2">${I.copy}<span>Copiar</span></button></figcaption><p>${esc(EX_ITER)}</p></figure>
+      </div></section></div>`;
+}
+
+const DF = [["ferramenta","Ferramenta",1,"input"],["objetivo","Objetivo",2],["prompt","Prompt (texto integral)",4,"",1],["sintese","Síntese da resposta",2,"",1],["aceitamos","Aceitámos",2,"acc"],["adaptamos","Adaptámos",2,"ada"],["rejeitamos","Rejeitámos",2,"rej"],["justificacao","Justificação (critérios)",3,"",1]];
+const BAL = ["A IA alterou a nossa ideia inicial? Em quê e porquê?","Que limitações, erros ou vieses detetámos?","Que decisões só nós, professores, podíamos tomar?"];
+const DECL = [["ferramentas","Ferramenta(s)"],["finalidade","Finalidade"],["aceitamos","Aceitámos"],["adaptamos","Adaptámos"],["rejeitamos","Rejeitámos"]];
+
+function entryHTML(e, i){
+  const opts = `<option value="">Não</option>` + D.entries.map((_, j) => j < i ? `<option value="${j+1}" ${String(e.iteracao) === String(j+1) ? "selected" : ""}>Do prompt n.º ${j+1}</option>` : "").join("");
+  return `<article class="entry" data-i="${i}"><div class="entry-head"><strong>Prompt n.º ${i+1}</strong><label>É uma iteração? <select data-k="iteracao" data-i="${i}">${opts}</select></label><button class="btn btn-ghost btn-sm" type="button" data-del="${i}">${I.trash}<span>Remover</span></button></div>
+    <div class="egrid">${DF.map(([k,t,rows,cls,full]) => `<label class="${cls && cls !== "input" ? cls : ""}${full ? " full" : ""}">${t}${cls === "input" ? `<input type="text" data-k="${k}" data-i="${i}" value="${esc(e[k] || "")}">` : `<textarea rows="${rows}" data-k="${k}" data-i="${i}">${esc(e[k] || "")}</textarea>`}</label>`).join("")}</div></article>`;
+}
+function pDiario(){
+  return `<div class="wrap"><header class="page-head"><h1 id="h1" tabindex="-1">Diário de Prompts</h1><p>A versão digital da Ficha 4. Registem cada prompt, o que aceitaram, adaptaram e rejeitaram, e porquê. No fim, copiem o diário e a declaração de uso de IA para o Padlet da UC.</p></header>
+    <section class="block" style="padding-top:28px">
+      <ul class="meter" id="meter" aria-live="polite"></ul>
+      <div class="dtop"><label class="gname">Grupo<input type="text" id="d-grupo" value="${esc(D.grupo)}" placeholder="Nome ou número do grupo"></label>
+        <button class="btn btn-primary" type="button" id="d-add">${I.plus}Novo prompt</button>
+        <button class="btn btn-ghost" type="button" id="d-copy">${I.copy}<span>Copiar o diário</span></button></div>
+      <div class="entries" id="entries"></div>
+    </section>
+    <section class="block"><div class="block-head"><h2>Balanço do Momento 3</h2></div>
+      <div class="fields">${BAL.map((q,i) => `<div class="field" style="--c:var(--p5)"><label for="bal-${i}">${q}</label><textarea id="bal-${i}" data-bal="${i}" rows="3">${esc(D.balanco[i] || "")}</textarea></div>`).join("")}</div></section>
+    <section class="block"><div class="block-head"><h2>Declaração de uso de IA</h2><p class="lead">Da Ficha 5. Preencham os campos ou usem o botão para partir do que registaram no diário; depois revejam o texto.</p></div>
+      <div class="decl"><div class="fields">${DECL.map(([k,t]) => `<div class="field"><label for="dc-${k}">${t}</label><input type="text" id="dc-${k}" data-dc="${k}" value="${esc(D.decl[k] || "")}"></div>`).join("")}
+        <div class="btnrow"><button class="btn btn-ghost btn-sm" type="button" id="dc-fill">Preencher a partir do diário</button></div></div>
+        <div class="out"><figure class="prompt" style="--c:var(--p7)"><figcaption>${I.shield}Declaração<button class="copy" type="button" id="dc-copy">${I.copy}<span>Copiar</span></button></figcaption><p id="dc-out"></p></figure></div></div>
+    </section>
+    <section class="block"><div class="btnrow"><button class="btn btn-danger btn-sm" type="button" id="d-clear">${I.trash}<span>Apagar todo o diário</span></button></div>
+      <p class="note" style="margin-top:10px">O diário fica guardado apenas neste navegador e neste dispositivo. Copiem-no para o Padlet da UC antes de mudarem de computador.</p></section></div>`;
+}
+
+function pAval(){
+  return `<div class="wrap"><header class="page-head"><h1 id="h1" tabindex="-1">Avaliação</h1><p>Proposta de rubrica para avaliação formativa, que pode ser usada também na avaliação sumativa se a atividade integrar a avaliação da UC. Cada critério é pontuado de 1 a 4 e ponderado pelo peso indicado.</p></header>
+    <section class="block" style="padding-top:28px"><div class="block-head"><h2>Critérios e pesos</h2></div>
+      <div class="wbar" aria-hidden="true">${RUB.map(r => `<span style="--c:var(${r.c});flex:${r.w}"></span>`).join("")}</div>
+      <div class="wgrid">${RUB.map(r => `<div class="wcard" style="--c:var(${r.c})"><span class="pct">${r.w}%</span><strong>${r.t}</strong><small>${r.m}</small></div>`).join("")}</div></section>
+    <section class="block"><div class="block-head"><h2>Grelha interativa</h2><p class="lead">Escolham um nível em cada critério para ver o descritor e a classificação. Classificação (0–20) = soma das pontuações ponderadas × 5.</p></div>
+      <div class="selfcheck"><ol class="dims">${RUB.map(r => `<li class="dim" style="--c:var(${r.c})"><div class="dim-head"><strong>${r.t}</strong><small>${r.w}% · ${r.m}</small></div>
+        <fieldset class="levels"><legend>${r.t}</legend>${LV.map(([v,t]) => `<label class="lv${v}"><input type="radio" name="rub-${r.k}" value="${v}" data-rub="${r.k}" ${S.rub[r.k] == v ? "checked" : ""}><span>${v} · ${t}</span></label>`).join("")}</fieldset>
+        <p class="desc" id="desc-${r.k}"></p></li>`).join("")}</ol>
+        <aside class="summary" id="summary" aria-live="polite"></aside></div></section></div>`;
+}
+
+function pRefs(){
+  return `<div class="wrap"><header class="page-head"><h1 id="h1" tabindex="-1">Referências</h1><p>Fontes citadas no guião da atividade.</p></header>
+    <section class="block" style="padding-top:28px"><ol class="refs">${REFS.map(r => `<li>${r}</li>`).join("")}</ol></section></div>`;
+}
+
+/* ---------- Behaviour per page ---------- */
+function bindMoment(){
+  document.querySelectorAll("[data-timer]").forEach(b => b.addEventListener("click", () => { setPreset(b.dataset.timer); location.hash = "cronometro"; }));
+  const dua = document.getElementById("dua");
+  if (dua){
+    const upd = () => { document.getElementById("dua-count").textContent = S.dua.length + " de " + DUA.length + " verificados"; };
+    dua.addEventListener("change", e => { const i = +e.target.dataset.dua; S.dua = S.dua.filter(x => x !== i); if (e.target.checked) S.dua.push(i); save(); upd(); });
+    upd();
+  }
+}
+
+function composed(){
+  return PF.map(f => (S.builder[f.k] || "").trim()).filter(Boolean).map(t => /[.!?»…]$/.test(t) ? t : t + ".").join(" ");
+}
+function bindPrompts(){
+  const out = document.getElementById("pf-out");
+  const upd = () => { const t = composed(); out.textContent = t || "Comecem pelo contexto. O prompt vai aparecendo aqui à medida que preenchem os campos."; out.classList.toggle("ph", !t); };
+  document.querySelectorAll("[data-pf]").forEach(el => el.addEventListener("input", () => { S.builder[el.dataset.pf] = el.value; save(); upd(); }));
+  document.getElementById("pf-ex").addEventListener("click", () => { PF.forEach(f => { S.builder[f.k] = f.ex; document.getElementById("pf-" + f.k).value = f.ex; }); save(); upd(); });
+  document.getElementById("pf-clear").addEventListener("click", () => { PF.forEach(f => { S.builder[f.k] = ""; document.getElementById("pf-" + f.k).value = ""; }); save(); upd(); });
+  document.getElementById("pf-copy").addEventListener("click", e => { const t = composed(); if (!t) { toast("O prompt ainda está vazio."); return; } copyText(t, e.currentTarget); });
+  document.getElementById("pf-diary").addEventListener("click", () => { const t = composed(); if (!t) { toast("O prompt ainda está vazio."); return; } D.entries.push({prompt:t, objetivo:(S.builder.tarefa || "").trim()}); save(); location.hash = "diario"; setTimeout(() => toast("Prompt acrescentado ao Diário como n.º " + D.entries.length), 60); });
+  document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy === "ex1" ? EX_PROMPT : EX_ITER, b)));
+  upd();
+}
+
+const filled = v => (v || "").trim().length > 0;
+function meter(){
+  const withP = D.entries.filter(e => filled(e.prompt));
+  const items = [
+    [withP.length >= 3, `Pelo menos três prompts <small>(${withP.length} de 3)</small>`],
+    [withP.some(e => e.iteracao), "Pelo menos uma iteração"],
+    [D.entries.some(e => filled(e.rejeitamos) && filled(e.justificacao)), "Pelo menos uma rejeição justificada"],
+    [withP.length > 0 && withP.every(e => filled(e.ferramenta)), "Ferramenta indicada em cada prompt"]
+  ];
+  document.getElementById("meter").innerHTML = items.map(([ok,t]) => `<li class="${ok ? "ok" : ""}">${I.check}<span>${t}${ok ? '<span class="visually-hidden"> (cumprido)</span>' : ""}</span></li>`).join("");
+}
+const blank = v => filled(v) ? v.trim().replace(/[\s.;,]+$/, "") : "__________";
+function declText(){
+  const d = D.decl;
+  return `Neste trabalho, utilizámos ${blank(d.ferramentas)} para ${blank(d.finalidade)}. Todas as respostas foram analisadas criticamente pelo grupo: aceitámos ${blank(d.aceitamos)}, adaptámos ${blank(d.adaptamos)} e rejeitámos ${blank(d.rejeitamos)}. O registo completo encontra-se no Diário de Prompts. O conteúdo final e as decisões pedagógicas são da responsabilidade do grupo.`;
+}
+function diaryText(){
+  const L = ["DIÁRIO DE PROMPTS" + (filled(D.grupo) ? " · Grupo " + D.grupo.trim() : ""), ""];
+  D.entries.forEach((e, i) => {
+    L.push("Prompt n.º " + (i+1) + (e.iteracao ? " (iteração do prompt n.º " + e.iteracao + ")" : ""));
+    DF.forEach(([k,t]) => L.push(t + ": " + (filled(e[k]) ? e[k].trim() : "—")));
+    L.push("");
+  });
+  L.push("BALANÇO DO MOMENTO 3");
+  BAL.forEach((q,i) => L.push(q + " " + (filled(D.balanco[i]) ? D.balanco[i].trim() : "—")));
+  L.push("", "DECLARAÇÃO DE USO DE IA", declText());
+  return L.join("\n");
+}
+function bindDiario(){
+  const box = document.getElementById("entries");
+  const renderEntries = () => {
+    box.innerHTML = D.entries.length ? D.entries.map(entryHTML).join("") : `<div class="empty"><p>Ainda não há prompts no diário. Acrescentem o primeiro, ou construam-no no construtor de prompts.</p><a class="btn btn-ghost btn-sm" href="#prompts">${I.prompts}Ir para o construtor</a></div>`;
+    meter();
+  };
+  const declOut = () => { document.getElementById("dc-out").textContent = declText(); };
+  box.addEventListener("input", e => { const t = e.target; if (t.dataset.k == null) return; D.entries[+t.dataset.i][t.dataset.k] = t.value; save(); meter(); });
+  box.addEventListener("change", e => { const t = e.target; if (t.dataset.k === "iteracao"){ D.entries[+t.dataset.i].iteracao = t.value; save(); meter(); } });
+  box.addEventListener("click", e => {
+    const b = e.target.closest("[data-del]"); if (!b) return;
+    if (b.dataset.armed){ const n = +b.dataset.del + 1; D.entries.splice(n - 1, 1); D.entries.forEach((x, j) => { if (!x.iteracao) return; const v = +x.iteracao; x.iteracao = v === n ? "" : v > n ? String(v - 1) : x.iteracao; if (x.iteracao && +x.iteracao > j) x.iteracao = ""; }); save(); renderEntries(); toast("Prompt removido"); }
+    else { b.dataset.armed = "1"; b.classList.add("btn-danger"); b.querySelector("span").textContent = "Confirmar"; setTimeout(() => { if (b.isConnected){ delete b.dataset.armed; b.classList.remove("btn-danger"); b.querySelector("span").textContent = "Remover"; } }, 3500); }
+  });
+  document.getElementById("d-add").addEventListener("click", () => { D.entries.push({}); save(); renderEntries(); const last = box.querySelector(".entry:last-child input"); if (last) last.focus(); });
+  document.getElementById("d-grupo").addEventListener("input", e => { D.grupo = e.target.value; save(); });
+  document.getElementById("d-copy").addEventListener("click", e => copyText(diaryText(), e.currentTarget));
+  document.querySelectorAll("[data-bal]").forEach(el => el.addEventListener("input", () => { D.balanco[+el.dataset.bal] = el.value; save(); }));
+  document.querySelectorAll("[data-dc]").forEach(el => el.addEventListener("input", () => { D.decl[el.dataset.dc] = el.value; save(); declOut(); }));
+  document.getElementById("dc-fill").addEventListener("click", () => {
+    const uniq = a => [...new Set(a.map(x => (x || "").trim()).filter(Boolean))].join("; ");
+    const map = {ferramentas:uniq(D.entries.map(e => e.ferramenta)), finalidade:uniq(D.entries.map(e => e.objetivo)), aceitamos:uniq(D.entries.map(e => e.aceitamos)), adaptamos:uniq(D.entries.map(e => e.adaptamos)), rejeitamos:uniq(D.entries.map(e => e.rejeitamos))};
+    if (!Object.values(map).some(Boolean)) { toast("O diário ainda não tem dados para preencher a declaração."); return; }
+    DECL.forEach(([k]) => { if (map[k]) { D.decl[k] = map[k]; document.getElementById("dc-" + k).value = map[k]; } });
+    save(); declOut(); toast("Declaração preenchida. Revejam o texto.");
+  });
+  document.getElementById("dc-copy").addEventListener("click", e => copyText(declText(), e.currentTarget));
+  const clr = document.getElementById("d-clear");
+  clr.addEventListener("click", () => {
+    if (clr.dataset.armed){ D.grupo = ""; D.entries = []; D.balanco = ["","",""]; D.decl = {ferramentas:"",finalidade:"",aceitamos:"",adaptamos:"",rejeitamos:""}; S.diario = D; save(); render(); toast("Diário apagado"); return; }
+    clr.dataset.armed = "1"; clr.querySelector("span").textContent = "Tocar de novo para apagar tudo";
+    setTimeout(() => { if (clr.isConnected){ delete clr.dataset.armed; clr.querySelector("span").textContent = "Apagar todo o diário"; } }, 4000);
+  });
+  renderEntries(); declOut();
+}
+
+const fmt1 = n => n.toFixed(1).replace(".", ",");
+function bindAval(){
+  const upd = () => {
+    RUB.forEach(r => { const v = S.rub[r.k]; document.getElementById("desc-" + r.k).innerHTML = v ? `<b>${LV.find(l => l[0] == v)[1]}:</b> ${r.d[4 - v]}` : "Escolham um nível."; });
+    const done = RUB.filter(r => S.rub[r.k]);
+    const score = RUB.reduce((a, r) => a + (S.rub[r.k] || 0) * r.w / 100, 0) * 5;
+    const all = done.length === RUB.length;
+    document.getElementById("summary").innerHTML = `<h3>Classificação do grupo</h3>
+      <div class="big">${all ? fmt1(score) : "—"} <small>/ 20</small></div>
+      <div class="pips" aria-hidden="true">${RUB.map(r => `<span class="${S.rub[r.k] ? "on" : ""}" style="--c:var(${r.c})"></span>`).join("")}</div>
+      <p>${all ? "Todos os critérios avaliados." : `Faltam ${RUB.length - done.length} de ${RUB.length} critérios.`}</p>
+      <ul>${RUB.map(r => `<li><span>${r.t}</span><span>${S.rub[r.k] ? S.rub[r.k] + " × " + r.w + "%" : "—"}</span></li>`).join("")}</ul>
+      <button class="btn btn-ghost btn-sm" type="button" id="rub-reset">Limpar respostas</button>`;
+    document.getElementById("rub-reset").addEventListener("click", () => { S.rub = {}; save(); document.querySelectorAll("[data-rub]").forEach(x => x.checked = false); upd(); });
+  };
+  document.querySelector(".dims").addEventListener("change", e => { const t = e.target; if (!t.dataset.rub) return; S.rub[t.dataset.rub] = +t.value; save(); upd(); });
+  upd();
+}
+
+/* ---------- Timer ---------- */
+const T = {id:"m1", total:15*60000, rem:15*60000, run:false, end:0, group:1, fired:{}, iv:null};
+let audioCtx = null;
+function setPreset(id){
+  const p = pre(id); if (!p) return;
+  stopTick(); T.id = id; T.total = p.min * 60000; T.rem = T.total; T.run = false; T.fired = {};
+  if (!p.pg) T.group = 1;
+  if (document.getElementById("stage")) drawStage();
+}
+function beep(n){
+  if (!S.sound || !audioCtx) return;
+  try { for (let i = 0; i < n; i++){ const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = "sine"; o.frequency.value = 880; const t0 = audioCtx.currentTime + i * .3; g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.25, t0 + .02); g.gain.exponentialRampToValueAtTime(.0001, t0 + .22); o.connect(g).connect(audioCtx.destination); o.start(t0); o.stop(t0 + .25); } } catch (e) {}
+}
+function alertAt(ms){
+  const msg = ms === 0 ? "Tempo!" : ms === 60000 ? "Falta 1 minuto" : "Faltam 5 minutos";
+  toast(msg); beep(ms === 0 ? 3 : 1);
+  const st = document.getElementById("stage"); if (st){ st.classList.remove("flash"); void st.offsetWidth; st.classList.add("flash"); }
+}
+function tick(){
+  T.rem = T.end - Date.now();
+  [300000, 60000, 0].forEach(th => { if (T.total > th && !T.fired[th] && T.rem <= th){ T.fired[th] = 1; alertAt(th); } });
+  updClock();
+}
+function stopTick(){ clearInterval(T.iv); T.iv = null; }
+function toggle(){
+  if (T.run){ T.rem = T.end - Date.now(); T.run = false; stopTick(); }
+  else {
+    try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (e) {}
+    T.end = Date.now() + T.rem; T.run = true; stopTick(); T.iv = setInterval(tick, 250);
+  }
+  drawStage();
+}
+function reset(){ stopTick(); T.run = false; T.rem = T.total; T.fired = {}; drawStage(); }
+function nextGroup(){ T.group = Math.min(T.group + 1, S.groups); reset(); toast("Grupo " + T.group + " de " + S.groups); }
+const mmss = ms => { const s = Math.ceil(Math.abs(ms) / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+function updClock(){
+  const c = document.getElementById("clock"); if (!c) return;
+  const p = pre(T.id), over = T.rem <= 0 && T.fired[0];
+  c.textContent = over ? "+" + mmss(T.rem) : mmss(Math.max(T.rem, 0));
+  c.className = "clock" + (over ? " over" : T.rem <= 60000 && T.total > 60000 ? " last" : T.rem <= 300000 && T.total > 300000 ? " warn" : "");
+  const el = (T.total - Math.max(T.rem, 0)) / 60000;
+  document.querySelectorAll("#tbar span").forEach((s, i) => { const [a,b] = p.st[i]; s.querySelector("i").style.setProperty("--w", Math.max(0, Math.min(1, (el - a) / (b - a))) * 100 + "%"); });
+  const cur = p.st.findIndex(([a,b]) => el >= a && el < b);
+  document.querySelectorAll("#tbar-l span").forEach((s, i) => s.classList.toggle("on", i === cur));
+  const now = document.getElementById("now");
+  if (now) now.innerHTML = over ? `<b>Tempo esgotado</b><small>O cronómetro continua a contar o tempo extra.</small>` : p.st.length ? (cur >= 0 ? `<b>${p.st[cur][2]}</b><small>Passo ${cur+1} de ${p.st.length}</small>` : `<b>${p.st[p.st.length-1][2]}</b><small>Último passo</small>`) : `<b>${esc(p.s || p.n)}</b><small>${T.run ? "A decorrer" : "Pronto a começar"}</small>`;
+}
+function drawStage(){
+  const st = document.getElementById("stage"); if (!st) return;
+  const p = pre(T.id);
+  document.querySelectorAll("[data-pre]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pre === T.id)));
+  st.style.setProperty("--c", `var(${p.c})`);
+  const rule = p.ia === false ? callout("k-noai","noai","Sem IA","<p>Computadores fechados e telemóveis guardados. Papel, post-its e o conhecimento profissional do grupo.</p>") : p.ia === true ? callout("k-ai","shield","Com IA, com critério","<p>Persona fictícia, nenhum dado identificável, conta institucional. Cada prompt vai para o Diário.</p>") : "";
+  st.innerHTML = `<div class="st-top"><h2>${p.n}</h2><span class="sub">${esc(p.s)}</span>${iaBadge(p.ia)}</div>
+    <div class="clock" id="clock" role="timer" aria-live="off"></div>
+    <div class="now" id="now" aria-live="polite"></div>
+    ${p.st.length ? `<div><div class="tbar" id="tbar">${p.st.map(([a,b]) => `<span style="--f:${b - a}"><i></i></span>`).join("")}</div><div class="tbar-labels" id="tbar-l" aria-hidden="true">${p.st.map(([a,b,t]) => `<span style="--f:${b - a}">${t}</span>`).join("")}</div></div>` : ""}
+    ${p.pg ? `<div class="grp"><span>Grupo ${T.group} de ${S.groups}</span><span class="stepper" aria-label="Número de grupos"><button type="button" id="g-minus" aria-label="Menos um grupo">−</button><output id="g-n">${S.groups}</output><button type="button" id="g-plus" aria-label="Mais um grupo">+</button></span></div>` : ""}
+    <div class="ctrl"><button class="btn btn-primary" type="button" id="t-go">${T.run ? I.pause + "Pausar" : I.play + (T.rem < T.total ? "Retomar" : "Iniciar")}</button><button class="btn btn-ghost" type="button" id="t-reset">${I.reset}Repor</button>${p.pg ? `<button class="btn btn-ghost" type="button" id="t-next" ${T.group >= S.groups ? "disabled" : ""}>${I.next}Grupo seguinte</button>` : ""}<button class="btn btn-ghost" type="button" id="t-minus">−1 min</button><button class="btn btn-ghost" type="button" id="t-plus">+1 min</button><button class="btn btn-ghost" type="button" id="t-full">${I.expand}Ecrã inteiro</button></div>
+    <div class="opts"><label><input type="checkbox" id="t-sound" ${S.sound ? "checked" : ""}>Aviso sonoro aos 5 min, 1 min e no fim</label></div>
+    ${rule}`;
+  document.getElementById("t-go").addEventListener("click", toggle);
+  document.getElementById("t-reset").addEventListener("click", reset);
+  const adj = d => { if (T.run){ T.end += d; T.total += d; } else { T.rem += d; T.total += d; } if (T.total < 60000){ T.total = 60000; } if (!T.run && T.rem < 0) T.rem = 0; T.fired = {}; [300000,60000,0].forEach(th => { if ((T.run ? T.end - Date.now() : T.rem) < th) T.fired[th] = 1; }); updClock(); };
+  document.getElementById("t-minus").addEventListener("click", () => adj(-60000));
+  document.getElementById("t-plus").addEventListener("click", () => adj(60000));
+  document.getElementById("t-full").addEventListener("click", () => { try { if (document.fullscreenElement) document.exitFullscreen(); else { const r = st.requestFullscreen && st.requestFullscreen(); if (r && r.catch) r.catch(() => toast("O ecrã inteiro não está disponível aqui.")); } } catch (e) { toast("O ecrã inteiro não está disponível aqui."); } });
+  document.getElementById("t-sound").addEventListener("change", e => { S.sound = e.target.checked; save(); });
+  const nx = document.getElementById("t-next"); if (nx) nx.addEventListener("click", nextGroup);
+  const gm = document.getElementById("g-minus"), gp = document.getElementById("g-plus");
+  if (gm){ gm.addEventListener("click", () => { S.groups = Math.max(1, S.groups - 1); T.group = Math.min(T.group, S.groups); save(); drawStage(); }); gp.addEventListener("click", () => { S.groups = Math.min(15, S.groups + 1); save(); drawStage(); }); }
+  updClock();
+}
+function bindCron(){
+  document.querySelectorAll("[data-pre]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.pre)));
+  drawStage();
+}
+document.addEventListener("keydown", e => {
+  if (!document.getElementById("stage")) return;
+  if (e.target.closest("input,textarea,select,button") && e.key === " ") return;
+  if (e.key === " "){ e.preventDefault(); toggle(); }
+  else if (e.key === "r" || e.key === "R") reset();
+  else if ((e.key === "n" || e.key === "N") && pre(T.id).pg && T.group < S.groups) nextGroup();
+});
+
+/* ---------- Router ---------- */
+const TITLES = {inicio:"Do Problema ao Recurso", cronometro:"Cronómetro · Do Problema ao Recurso", prompts:"Prompts · Do Problema ao Recurso", diario:"Diário · Do Problema ao Recurso", avaliacao:"Avaliação · Do Problema ao Recurso", referencias:"Referências · Do Problema ao Recurso"};
+const PAGES = {inicio:[pInicio,null], cronometro:[pCron,bindCron], prompts:[pPrompts,bindPrompts], diario:[pDiario,bindDiario], avaliacao:[pAval,bindAval], referencias:[pRefs,null]};
+let first = true;
+function render(){
+  let r = location.hash.slice(1);
+  if (r === "main" && !first) return;
+  if (r === "momentos") r = "m1";
+  if (!PAGES[r] && !MOM_IDS.includes(r)) r = "inicio";
+  const main = document.getElementById("main");
+  if (MOM_IDS.includes(r)){ main.innerHTML = pMomento(r); bindMoment(); document.title = mom(r).k + " · Do Problema ao Recurso"; }
+  else { main.innerHTML = PAGES[r][0](); if (PAGES[r][1]) PAGES[r][1](); document.title = TITLES[r]; }
+  const sec = section(r);
+  document.querySelectorAll("[data-sec]").forEach(a => { if (a.dataset.sec === sec) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (!first){ window.scrollTo(0, 0); const h = document.getElementById("h1"); if (h) h.focus({preventScroll:true}); }
+  first = false;
+}
+window.addEventListener("hashchange", render);
+render();
+})();
+</script>
+</body>
+</html>
